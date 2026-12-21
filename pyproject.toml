@@ -1,0 +1,43 @@
+[project]
+name = "regulasi-rag"
+version = "0.1.0"
+description = "RAG over Indonesian consumer and data protection law, with a retrieval evaluation"
+readme = "README.md"
+authors = [
+    { name = "Dely Rafael Sefriansya", email = "delyrafael09@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.3",
+    "fastembed>=0.10.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pypdf>=7.4.2",
+    "pysastrawi>=1.2.1",
+    "python-dotenv>=1.2.4",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+regulasi-rag = "regulasi_rag.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
