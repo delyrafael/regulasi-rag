@@ -1,0 +1,1195 @@
+{
+ "summary": {
+  "answers": 44,
+  "cites_a_gold_article": 1.0,
+  "answered_in_scope": 0.975,
+  "declined_out_of_scope": 1.0,
+  "invalid_citations": 0,
+  "claims": 164,
+  "unsupported_claims": 8,
+  "cost_usd": 0.0496,
+  "faithfulness": 0.9512195121951219
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "split": "dev",
+   "question": "Kalau data pribadi saya bocor, berapa lama perusahaan wajib memberi tahu saya?",
+   "gold": [
+    "uu-27-2022:46"
+   ],
+   "answer": "Berdasarkan sumber yang tersedia, Pengendali Data Pribadi wajib memberitahukan secara tertulis paling lambat 3 x 24 (tiga kali dua puluh empat) jam kepada Subjek Data Pribadi jika terjadi kegagalan Pelindungan Data Pribadi [1]. Pemberitahuan tersebut minimal memuat Data Pribadi yang terungkap, kapan dan bagaimana Data Pribadi terungkap, serta upaya penanganan dan pemulihan yang dilakukan [1]. Dalam hal tertentu, perusahaan juga wajib memberitahukan kepada masyarakat mengenai kegagalan tersebut [1].",
+   "sources": [
+    "UU 27/2022 Pasal 46",
+    "UU 27/2022 Pasal 30",
+    "UU 27/2022 Pasal 74",
+    "UU 27/2022 Pasal 41",
+    "UU 27/2022 Pasal 32",
+    "UU 27/2022 Pasal 67"
+   ],
+   "cited_keys": [
+    "uu-27-2022:46"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 3,
+   "unsupported": [],
+   "seconds": 6.8
+  },
+  {
+   "id": "q02",
+   "split": "test",
+   "question": "Bisakah saya meminta aplikasi menghapus semua data tentang saya?",
+   "gold": [
+    "uu-27-2022:8",
+    "uu-27-2022:43"
+   ],
+   "answer": "Ya, Subjek Data Pribadi berhak untuk mengakhiri pemrosesan, menghapus, dan/atau memusnahkan Data Pribadi tentang dirinya sesuai dengan ketentuan peraturan perundang-undangan [1]. Pengendali Data Pribadi wajib menghapus Data Pribadi, antara lain, jika terdapat permintaan dari Subjek Data Pribadi [2]. Pengendali juga wajib memusnahkan Data Pribadi jika ada permintaan dari Subjek Data Pribadi, dengan syarat tidak berkaitan dengan penyelesaian proses hukum suatu perkara [5]. Setelah penghapusan atau pemusnahan dilakukan, Pengendali wajib memberitahukan hal tersebut kepada Anda [6]. Sumber yang tersedia tidak mengatur batas waktu pelaksanaan permintaan tersebut, maupun mekanisme pengajuan permintaannya.",
+   "sources": [
+    "UU 27/2022 Pasal 8",
+    "UU 27/2022 Pasal 43",
+    "UU 19/2016 Pasal 26 ayat (3)-(5) (perubahan UU ITE)",
+    "UU 27/2022 Pasal 16",
+    "UU 27/2022 Pasal 44",
+    "UU 27/2022 Pasal 45"
+   ],
+   "cited_keys": [
+    "uu-27-2022:8",
+    "uu-27-2022:43",
+    "uu-27-2022:44",
+    "uu-27-2022:45"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [
+    "Pengendali juga wajib memusnahkan Data Pribadi jika ada permintaan dari Subjek Data Pribadi, dengan syarat tidak berkaitan dengan penyelesaian proses hukum suatu perkara [5]."
+   ],
+   "seconds": 7.7
+  },
+  {
+   "id": "q03",
+   "split": "dev",
+   "question": "Data apa saja yang dianggap sensitif, seperti data kesehatan atau biometrik?",
+   "gold": [
+    "uu-27-2022:4"
+   ],
+   "answer": "Data yang bersifat spesifik (sensitif) mencakup data kesehatan, data biometrik, data genetika, catatan kejahatan, dan data keuangan pribadi [1]. Data kesehatan berarti catatan atau keterangan tentang kesehatan fisik, kesehatan mental, dan/atau pelayanan kesehatan [1][2]. Data biometrik adalah data tentang fisik, fisiologis, atau karakteristik perilaku yang memungkinkan identifikasi unik, seperti gambar wajah atau data daktiloskopi [1]. Data genetika mencakup semua data tentang karakteristik individu yang diwariskan atau diperoleh selama perkembangan prenatal awal [1][2]. Data keuangan pribadi mencakup, antara lain, jumlah simpanan di bank serta data kartu kredit [1][2].",
+   "sources": [
+    "Penjelasan UU 27/2022 Pasal 4",
+    "Penjelasan POJK 22/2023 Pasal 19",
+    "Penjelasan UU 27/2022 Pasal 33",
+    "UU 27/2022 Pasal 15",
+    "Penjelasan UU 27/2022 Pasal 20",
+    "Penjelasan UU 27/2022 Pasal 21"
+   ],
+   "cited_keys": [
+    "uu-27-2022:4",
+    "pojk-22-2023:19"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [],
+   "seconds": 8.9
+  },
+  {
+   "id": "q04",
+   "split": "test",
+   "question": "Apakah aplikasi boleh mengumpulkan data anak tanpa izin orang tuanya?",
+   "gold": [
+    "uu-27-2022:25"
+   ],
+   "answer": "Pemrosesan Data Pribadi anak termasuk kategori khusus dan wajib mendapat persetujuan dari orang tua dan/atau wali anak sesuai ketentuan peraturan perundang-undangan [1]. Penjelasan atas perubahan UU ITE juga menyebut pelindungan hak anak mencakup data pribadi, privasi, dan keamanan diri anak, serta mewajibkan adanya mekanisme verifikasi dan mekanisme pelaporan penyalahgunaan pada produk atau layanan yang digunakan atau diakses anak [2]. Pengumpulan data pribadi yang bukan miliknya secara melawan hukum, dengan maksud menguntungkan diri sendiri atau orang lain yang dapat merugikan Subjek Data Pribadi, dilarang [3], dan pelanggarannya dapat dipidana penjara paling lama 5 (lima) tahun dan/atau denda paling banyak Rp5.000.000.000,00 (lima miliar rupiah) [4]. Sumber yang tersedia tidak mengatur secara rinci mengenai bentuk persetujuan orang tua yang harus diperoleh, tata cara verifikasi usia, maupun sanksi administratif bagi penyelenggara aplikasi.",
+   "sources": [
+    "UU 27/2022 Pasal 25",
+    "Penjelasan UU 1/2024 Pasal 16A (perubahan UU ITE)",
+    "UU 27/2022 Pasal 65",
+    "UU 27/2022 Pasal 67",
+    "UU 27/2022 Pasal 17",
+    "UU 27/2022 Pasal 33"
+   ],
+   "cited_keys": [
+    "uu-27-2022:25",
+    "uu-11-2008:16A",
+    "uu-27-2022:65",
+    "uu-27-2022:67"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [
+    "Penjelasan atas perubahan UU ITE juga menyebut pelindungan hak anak mencakup data pribadi, privasi, dan keamanan diri anak, serta mewajibkan adanya mekanisme verifikasi dan mekanisme pelaporan penyalahgunaan pada produk atau layanan yang digunakan atau diakses anak [2]."
+   ],
+   "seconds": 9.1
+  },
+  {
+   "id": "q05",
+   "split": "dev",
+   "question": "Kapan sebuah perusahaan harus punya petugas khusus pelindungan data?",
+   "gold": [
+    "uu-27-2022:53"
+   ],
+   "answer": "Menurut UU 27/2022 Pasal 53 ayat (1), Pengendali atau Prosesor Data Pribadi wajib menunjuk pejabat atau petugas pelindungan data dalam tiga hal: pemrosesan Data Pribadi untuk kepentingan pelayanan publik, kegiatan inti yang memerlukan pemantauan teratur dan sistematis atas Data Pribadi berskala besar, serta kegiatan inti yang memproses Data Pribadi spesifik atau terkait tindak pidana dalam skala besar [1]. Petugas tersebut harus ditunjuk berdasarkan profesionalitas, pengetahuan hukum, praktik pelindungan data, dan kemampuan memenuhi tugasnya, dan bisa berasal dari dalam maupun luar perusahaan [1]. Tugasnya antara lain memberi saran agar perusahaan mematuhi undang-undang, memantau kepatuhan, dan menjadi narahubung untuk isu pemrosesan Data Pribadi [2]. Ketentuan lebih lanjut diatur dalam Peraturan Pemerintah [2].",
+   "sources": [
+    "UU 27/2022 Pasal 53",
+    "UU 27/2022 Pasal 54",
+    "UU 27/2022 Pasal 60",
+    "UU 27/2022 Pasal 59",
+    "Penjelasan UU 27/2022 Pasal 3",
+    "UU 27/2022 Pasal 46"
+   ],
+   "cited_keys": [
+    "uu-27-2022:53",
+    "uu-27-2022:54"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 7.7
+  },
+  {
+   "id": "q06",
+   "split": "test",
+   "question": "Bolehkah perusahaan mengirim data pelanggan ke server di luar negeri?",
+   "gold": [
+    "uu-27-2022:56"
+   ],
+   "answer": "Boleh, dengan syarat tertentu. Untuk data pribadi perseorangan, PUJK dapat mentransfer data ke pihak di luar wilayah hukum Indonesia asalkan memenuhi ketentuan perundang-undangan tentang pelindungan data pribadi dan ketentuan OJK [1]. Pengendali data pribadi wajib memastikan negara tujuan memiliki tingkat pelindungan yang setara atau lebih tinggi [2]. Jika syarat itu tidak terpenuhi, pengendali wajib memastikan adanya pelindungan yang memadai dan mengikat, misalnya perjanjian antarnegara, peraturan perusahaan yang mengikat untuk satu grup, atau instrumen lain yang ditetapkan OJK [1][2]. Jika pelindungan seperti itu juga tidak terpenuhi, pengendali wajib mendapatkan persetujuan subjek data pribadi [2]. Untuk data berupa korporasi, PUJK wajib memastikan negara penerima memiliki tingkat pelindungan data pribadi yang setara atau lebih tinggi [1]. Otoritas yang menilai pemenuhan syarat transfer data ke luar negeri adalah lembaga pelindungan data pribadi [3]. Sumber yang tersedia tidak mengatur secara rinci teknis penyimpanan data pada server di luar negeri.",
+   "sources": [
+    "POJK 22/2023 Pasal 21 ayat (1)-(3)",
+    "UU 27/2022 Pasal 56",
+    "UU 27/2022 Pasal 60",
+    "UU 27/2022 Pasal 2",
+    "Penjelasan UU 11/2008 Pasal 2",
+    "POJK 22/2023 Pasal 22"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:21",
+    "uu-27-2022:56",
+    "uu-27-2022:60"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 7,
+   "unsupported": [],
+   "seconds": 10.1
+  },
+  {
+   "id": "q07",
+   "split": "dev",
+   "question": "Hukuman administratif apa yang bisa dijatuhkan kalau perusahaan melanggar aturan data pribadi?",
+   "gold": [
+    "uu-27-2022:57"
+   ],
+   "answer": "Menurut UU 27/2022, pelanggaran tertentu terhadap ketentuan pelindungan data pribadi dapat dikenai sanksi administratif berupa peringatan tertulis, penghentian sementara kegiatan pemrosesan Data Pribadi, penghapusan atau pemusnahan Data Pribadi, dan/atau denda administratif [2]. Denda administratif tersebut paling tinggi 2 (dua) persen dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran [2]. Sanksi ini dijatuhkan oleh lembaga pelindungan data pribadi [2][4]. Lembaga tersebut berwenang menjatuhkan sanksi administratif atas pelanggaran yang dilakukan Pengendali Data Pribadi dan/atau Prosesor Data Pribadi [1]. Untuk sektor jasa keuangan, POJK 22/2023 mengatur sanksi administratif tambahan berupa pembatasan atau pembekuan produk, layanan, atau kegiatan usaha, pemberhentian pengurus, denda administratif paling banyak Rp15.000.000.000,00, pencabutan izin produk/layanan, atau pencabutan izin usaha [3][5][6]. Sumber yang tersedia tidak mengatur secara rinci besaran denda administratif khusus di luar batas tersebut.",
+   "sources": [
+    "UU 27/2022 Pasal 60",
+    "UU 27/2022 Pasal 57",
+    "POJK 22/2023 Pasal 21 ayat (4)-(8)",
+    "UU 27/2022 Pasal 59",
+    "POJK 22/2023 Pasal 19 ayat (5)-(9)",
+    "POJK 22/2023 Pasal 23 ayat (1)-(5)"
+   ],
+   "cited_keys": [
+    "uu-27-2022:60",
+    "uu-27-2022:57",
+    "pojk-22-2023:21",
+    "uu-27-2022:59",
+    "pojk-22-2023:19",
+    "pojk-22-2023:23"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [
+    "Untuk sektor jasa keuangan, POJK 22/2023 mengatur sanksi administratif tambahan berupa pembatasan atau pembekuan produk, layanan, atau kegiatan usaha, pemberhentian pengurus, denda administratif paling banyak Rp15.000.000.000,00, pencabutan izin produk/layanan, atau pencabutan izin usaha [3][5][6]. (kata \"tambahan\" tidak ada di sumber)"
+   ],
+   "seconds": 10.7
+  },
+  {
+   "id": "q08",
+   "split": "test",
+   "question": "Berapa lama masa penyesuaian bagi perusahaan setelah UU data pribadi berlaku?",
+   "gold": [
+    "uu-27-2022:74"
+   ],
+   "answer": "Berdasarkan sumber yang tersedia, Pengendali Data Pribadi, Prosesor Data Pribadi, dan pihak lain yang terkait wajib menyesuaikan diri dengan ketentuan pemrosesan Data Pribadi paling lama 2 (dua) tahun sejak Undang-Undang ini diundangkan [1]. Ketentuan lama yang mengatur Pelindungan Data Pribadi tetap berlaku selama tidak bertentangan dengan undang-undang ini [3].",
+   "sources": [
+    "UU 27/2022 Pasal 74",
+    "UU 27/2022 Pasal 30",
+    "UU 27/2022 Pasal 75",
+    "UU 27/2022 Pasal 41",
+    "UU 27/2022 Pasal 67",
+    "UU 27/2022 Pasal 46"
+   ],
+   "cited_keys": [
+    "uu-27-2022:74",
+    "uu-27-2022:75"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 2,
+   "unsupported": [],
+   "seconds": 5.6
+  },
+  {
+   "id": "q09",
+   "split": "dev",
+   "question": "Selain persetujuan, atas dasar apa perusahaan boleh memproses data saya?",
+   "gold": [
+    "uu-27-2022:20"
+   ],
+   "answer": "Berdasarkan sumber yang tersedia, perusahaan (Pengendali Data Pribadi) wajib memiliki dasar pemrosesan, dan selain persetujuan yang sah secara eksplisit, dasarnya meliputi: pemenuhan kewajiban perjanjian ketika Anda menjadi salah satu pihak atau atas permintaan Anda sebelum perjanjian dibuat; pemenuhan kewajiban hukum sesuai peraturan perundang-undangan; pelindungan kepentingan vital Anda; pelaksanaan tugas kepentingan umum, pelayanan publik, atau kewenangan berdasarkan peraturan perundang-undangan; dan pemenuhan kepentingan yang sah lainnya dengan memperhatikan tujuan, kebutuhan, dan keseimbangan kepentingan perusahaan dengan hak Anda [2].",
+   "sources": [
+    "UU 27/2022 Pasal 22",
+    "UU 27/2022 Pasal 20",
+    "UU 11/2008 Pasal 26",
+    "UU 27/2022 Pasal 21",
+    "UU 27/2022 Pasal 18",
+    "UU 27/2022 Pasal 26"
+   ],
+   "cited_keys": [
+    "uu-27-2022:20"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 6,
+   "unsupported": [],
+   "seconds": 8.1
+  },
+  {
+   "id": "q10",
+   "split": "test",
+   "question": "Kalau data saya disalahgunakan, bisakah saya menuntut ganti rugi?",
+   "gold": [
+    "uu-27-2022:12"
+   ],
+   "answer": "Ya, Subjek Data Pribadi berhak menggugat dan menerima ganti rugi atas pelanggaran pemrosesan Data Pribadi tentang dirinya sesuai dengan ketentuan peraturan perundang-undangan [1]. Ketentuan lebih lanjut mengenai pelanggaran pemrosesan Data Pribadi dan tata cara pengenaan ganti rugi diatur dalam Peraturan Pemerintah [1]. Penggunaan informasi elektronik yang menyangkut data pribadi seseorang harus atas persetujuan orang yang bersangkutan, dan orang yang haknya dilanggar dapat mengajukan gugatan atas kerugian yang ditimbulkan [3]. Selain itu, pelaku usaha yang menyebabkan kerugian konsumen wajib memberikan ganti rugi dalam tenggang waktu 7 (tujuh) hari setelah tanggal transaksi [2]. Sumber yang tersedia tidak mengatur secara rinci besaran ganti rugi atau prosedur gugatannya.",
+   "sources": [
+    "UU 27/2022 Pasal 12",
+    "UU 8/1999 Pasal 19",
+    "UU 11/2008 Pasal 26",
+    "UU 27/2022 Pasal 67",
+    "Penjelasan UU 27/2022 Pasal 3",
+    "UU 27/2022 Pasal 66"
+   ],
+   "cited_keys": [
+    "uu-27-2022:12",
+    "uu-8-1999:19",
+    "uu-11-2008:26"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 7.8
+  },
+  {
+   "id": "q11",
+   "split": "dev",
+   "question": "Kalau data saya di aplikasi salah, berapa lama mereka harus memperbaikinya?",
+   "gold": [
+    "uu-27-2022:30"
+   ],
+   "answer": "Pengendali Data Pribadi wajib memperbarui dan/atau memperbaiki kesalahan dan/atau ketidakakuratan Data Pribadi paling lambat 3 x 24 (tiga kali dua puluh empat) jam terhitung sejak menerima permintaan pembaruan dan/atau perbaikan Data Pribadi [1]. Setelah itu, mereka wajib memberitahukan hasil pembaruan atau perbaikan tersebut kepada Subjek Data Pribadi [1]. Subjek Data Pribadi berhak melengkapi, memperbarui, dan/atau memperbaiki kesalahan atau ketidakakuratan Data Pribadi tentang dirinya sesuai dengan tujuan pemrosesan Data Pribadi [4].",
+   "sources": [
+    "UU 27/2022 Pasal 30",
+    "UU 27/2022 Pasal 74",
+    "UU 27/2022 Pasal 46",
+    "UU 27/2022 Pasal 6",
+    "UU 27/2022 Pasal 67",
+    "UU 27/2022 Pasal 32"
+   ],
+   "cited_keys": [
+    "uu-27-2022:30",
+    "uu-27-2022:6"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 3,
+   "unsupported": [],
+   "seconds": 5.5
+  },
+  {
+   "id": "q12",
+   "split": "test",
+   "question": "Apa saja hak saya sebagai pembeli?",
+   "gold": [
+    "uu-8-1999:4"
+   ],
+   "answer": "Sebagai konsumen, Anda memiliki hak atas kenyamanan, keamanan, dan keselamatan dalam mengkonsumsi barang dan/atau jasa, serta hak untuk memilih barang dan/atau jasa sesuai nilai tukar, kondisi, dan jaminan yang dijanjikan [1]. Anda juga berhak atas informasi yang benar, jelas, dan jujur mengenai kondisi dan jaminan barang dan/atau jasa [1], serta didengar pendapat dan keluhannya atas barang atau jasa yang digunakan [1][2]. Anda berhak mendapatkan advokasi, perlindungan, dan penyelesaian sengketa secara patut [1][2], serta diperlakukan atau dilayani secara benar dan jujur tanpa diskriminasi [1]. Jika barang atau jasa tidak sesuai perjanjian atau tidak sebagaimana mestinya, Anda berhak atas kompensasi, ganti rugi, dan/atau penggantian [1][2]. Sumber yang tersedia tidak merinci lebih jauh hak lain yang mungkin diatur dalam peraturan perundang-undangan lainnya.",
+   "sources": [
+    "UU 8/1999 Pasal 4",
+    "POJK 22/2023 Pasal 92 ayat (1)-(2)",
+    "UU 8/1999 Pasal 5",
+    "UU 8/1999 Pasal 3",
+    "UU 8/1999 Pasal 6",
+    "Penjelasan POJK 22/2023 Pasal 45"
+   ],
+   "cited_keys": [
+    "uu-8-1999:4",
+    "pojk-22-2023:92"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 6,
+   "unsupported": [],
+   "seconds": 8.7
+  },
+  {
+   "id": "q13",
+   "split": "dev",
+   "question": "Toko menulis 'barang yang sudah dibeli tidak dapat dikembalikan', apakah itu boleh?",
+   "gold": [
+    "uu-8-1999:18"
+   ],
+   "answer": "Klausula seperti itu termasuk yang dilarang. Pelaku usaha dilarang mencantumkan klausula baku yang menyatakan bahwa pelaku usaha berhak menolak penyerahan kembali barang yang dibeli konsumen [1]. Klausula baku yang melanggar ketentuan tersebut dinyatakan batal demi hukum [1]. Pelaku usaha juga wajib menyesuaikan klausula baku yang bertentangan dengan undang-undang ini [1]. Sumber yang tersedia tidak mengatur jangka waktu atau kondisi pengembalian barang secara lebih rinci.",
+   "sources": [
+    "UU 8/1999 Pasal 18",
+    "UU 8/1999 Pasal 19",
+    "UU 8/1999 Pasal 27",
+    "Penjelasan UU 8/1999 Pasal 47",
+    "UU 8/1999 Pasal 24",
+    "UU 8/1999 Pasal 7"
+   ],
+   "cited_keys": [
+    "uu-8-1999:18"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 6.4
+  },
+  {
+   "id": "q14",
+   "split": "test",
+   "question": "Berapa hari penjual harus mengganti barang yang rusak?",
+   "gold": [
+    "uu-8-1999:19"
+   ],
+   "answer": "Pasal 19 ayat (3) UU 8/1999 mengatur bahwa pemberian ganti rugi dilaksanakan dalam tenggang waktu 7 (tujuh) hari setelah tanggal transaksi [1]. Ganti rugi tersebut dapat berupa pengembalian uang atau penggantian barang yang sejenis atau setara nilainya [1]. Perlu diperhatikan bahwa pasal ini mengatur tanggung jawab \"pelaku usaha\", bukan semata-mata \"penjual\", sehingga penerapannya bergantung pada siapa yang termasuk pelaku usaha dalam transaksi tersebut [1].",
+   "sources": [
+    "UU 8/1999 Pasal 19",
+    "UU 8/1999 Pasal 27",
+    "UU 8/1999 Pasal 25",
+    "UU 8/1999 Pasal 8 ayat (2)-(2)",
+    "UU 8/1999 Pasal 24",
+    "UU 8/1999 Pasal 55"
+   ],
+   "cited_keys": [
+    "uu-8-1999:19"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 3,
+   "unsupported": [
+    "Perlu diperhatikan bahwa pasal ini mengatur tanggung jawab \"pelaku usaha\", bukan semata-mata \"penjual\", sehingga penerapannya bergantung pada siapa yang termasuk pelaku usaha dalam transaksi tersebut [1]."
+   ],
+   "seconds": 8.5
+  },
+  {
+   "id": "q15",
+   "split": "dev",
+   "question": "Apa saja kewajiban penjual terhadap pembeli?",
+   "gold": [
+    "uu-8-1999:7"
+   ],
+   "answer": "Kewajiban pelaku usaha (penjual) antara lain beritikad baik, memberikan informasi yang benar, jelas dan jujur tentang kondisi dan jaminan barang/jasa, serta memperlakukan konsumen secara benar, jujur, dan tidak diskriminatif [1]. Pelaku usaha juga wajib menjamin mutu barang/jasa sesuai standar yang berlaku dan memberi kesempatan konsumen menguji atau mencoba barang/jasa tertentu, serta memberi jaminan atau garansi atas barang [1]. Jika terjadi kerugian akibat penggunaan barang/jasa, pelaku usaha wajib memberi kompensasi, ganti rugi, dan/atau penggantian [1]. Kewajiban yang sama berlaku bila barang/jasa yang diterima atau dimanfaatkan tidak sesuai dengan perjanjian [1].",
+   "sources": [
+    "UU 8/1999 Pasal 7",
+    "UU 8/1999 Pasal 5",
+    "POJK 22/2023 Pasal 92 ayat (3)-(4)",
+    "UU 8/1999 Pasal 24",
+    "Penjelasan POJK 22/2023 Pasal 45",
+    "UU 8/1999 Pasal 27"
+   ],
+   "cited_keys": [
+    "uu-8-1999:7"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 7.6
+  },
+  {
+   "id": "q16",
+   "split": "test",
+   "question": "Iklan yang menipu soal harga atau diskon, apa aturannya?",
+   "gold": [
+    "uu-8-1999:9",
+    "uu-8-1999:10"
+   ],
+   "answer": "Pelaku usaha dilarang menawarkan, mempromosikan, atau mengiklankan barang atau jasa secara tidak benar, termasuk seolah-olah memiliki potongan harga atau harga khusus [2]. Iklan juga tidak boleh berisi pernyataan yang tidak benar atau menyesatkan mengenai harga atau tarif suatu barang atau jasa, serta tawaran potongan harga atau hadiah yang ditawarkan [1]. Pelaku usaha juga dilarang menawarkan harga atau tarif khusus dalam waktu dan jumlah tertentu jika tidak bermaksud melaksanakannya sesuai waktu dan jumlah yang diiklankan [4]. Pelaku usaha periklanan dilarang memproduksi iklan yang mengelabui konsumen mengenai harga, dan dilarang melanjutkan peredaran iklan yang melanggar ketentuan tersebut [3]. Untuk sektor jasa keuangan, PUJK dilarang memberikan produk atau layanan yang tidak sesuai dengan informasi dalam iklan atau promosi [5]. Sanksi spesifik atas pelanggaran tersebut tidak dijelaskan dalam sumber yang tersedia, kecuali untuk PUJK yang dapat dikenai sanksi sesuai undang-undang terkait [5].",
+   "sources": [
+    "UU 8/1999 Pasal 10",
+    "UU 8/1999 Pasal 9",
+    "UU 8/1999 Pasal 17",
+    "UU 8/1999 Pasal 12",
+    "POJK 22/2023 Pasal 53",
+    "UU 8/1999 Pasal 13"
+   ],
+   "cited_keys": [
+    "uu-8-1999:10",
+    "uu-8-1999:9",
+    "uu-8-1999:17",
+    "uu-8-1999:12",
+    "pojk-22-2023:53"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 6,
+   "unsupported": [],
+   "seconds": 9.3
+  },
+  {
+   "id": "q17",
+   "split": "dev",
+   "question": "Berapa ancaman penjara bagi pelaku usaha yang melanggar larangan perlindungan konsumen?",
+   "gold": [
+    "uu-8-1999:62"
+   ],
+   "answer": "Ancaman pidana penjara bagi pelaku usaha yang melanggar larangan perlindungan konsumen diatur dalam UU 8/1999 Pasal 62 [1]. Untuk pelanggaran Pasal 8, 9, 10, 13 ayat (2), 15, 17 ayat (1) huruf a, b, c, e, ayat (2), dan Pasal 18, pidana penjara paling lama 5 (lima) tahun atau pidana denda paling banyak Rp2.000.000.000,00 (dua miliar rupiah) [1]. Untuk pelanggaran Pasal 11, 12, 13 ayat (1), 14, 16, dan Pasal 17 ayat (1) huruf d dan f, pidana penjara paling lama 2 (dua) tahun atau pidana denda paling banyak Rp500.000.000,00 (lima ratus juta rupiah) [1]. Jika pelanggaran mengakibatkan luka berat, sakit berat, cacat tetap, atau kematian, berlaku ketentuan pidana yang berlaku [1].",
+   "sources": [
+    "UU 8/1999 Pasal 62",
+    "POJK 22/2023 Pasal 3",
+    "UU 19/2016 Pasal 45A (perubahan UU ITE)",
+    "POJK 22/2023 Pasal 15 ayat (9)-(11)",
+    "POJK 22/2023 Pasal 62",
+    "POJK 22/2023 Pasal 50 ayat (5)-(9)"
+   ],
+   "cited_keys": [
+    "uu-8-1999:62"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 7.0
+  },
+  {
+   "id": "q18",
+   "split": "test",
+   "question": "Ke mana saya bisa menyelesaikan sengketa dengan penjual di luar pengadilan?",
+   "gold": [
+    "uu-8-1999:45",
+    "uu-8-1999:47",
+    "uu-8-1999:49",
+    "uu-8-1999:52"
+   ],
+   "answer": "Penyelesaian sengketa konsumen di luar pengadilan dapat ditempuh atas pilihan sukarela para pihak [1]. Pemerintah membentuk badan penyelesaian sengketa konsumen di Daerah Tingkat II untuk keperluan ini [3]. Penyelesaian tersebut diselenggarakan untuk mencapai kesepakatan mengenai bentuk dan besarnya ganti rugi dan/atau tindakan tertentu agar kerugian tidak terulang [2]. Penyelesaian di luar pengadilan tidak menghilangkan tanggung jawab pidana [1]. Jika upaya di luar pengadilan dinyatakan tidak berhasil oleh salah satu pihak atau para pihak, gugatan melalui pengadilan dapat ditempuh [1]. Sumber yang tersedia tidak mengatur secara rinci alamat atau prosedur pendaftaran pada badan tersebut di wilayah Anda.",
+   "sources": [
+    "UU 8/1999 Pasal 45",
+    "UU 8/1999 Pasal 47",
+    "UU 8/1999 Pasal 49",
+    "Penjelasan UU 27/2022 Pasal 56",
+    "Penjelasan POJK 22/2023 Pasal 82",
+    "UU 11/2008 Pasal 39"
+   ],
+   "cited_keys": [
+    "uu-8-1999:45",
+    "uu-8-1999:47",
+    "uu-8-1999:49"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [],
+   "seconds": 6.9
+  },
+  {
+   "id": "q19",
+   "split": "dev",
+   "question": "Siapa yang harus membuktikan ada atau tidaknya kesalahan kalau konsumen menuntut ganti rugi?",
+   "gold": [
+    "uu-8-1999:28"
+   ],
+   "answer": "Menurut UU 8/1999 Pasal 28, pembuktian ada tidaknya unsur kesalahan dalam gugatan ganti rugi merupakan beban dan tanggung jawab pelaku usaha [3]. Untuk sektor jasa keuangan, POJK 22/2023 Pasal 82 ayat (4) juga menyatakan bahwa dalam gugatan ganti rugi berdasarkan perbuatan melawan hukum, pembuktian ada tidaknya unsur kesalahan merupakan tanggung jawab PUJK [2]. Pelaku usaha dapat membebaskan diri dari ganti rugi jika membuktikan bahwa kesalahan tersebut merupakan kesalahan konsumen [1]. Demikian pula, PUJK tidak bertanggung jawab jika dapat membuktikan adanya keterlibatan atau kesalahan konsumen [4].",
+   "sources": [
+    "UU 8/1999 Pasal 19",
+    "POJK 22/2023 Pasal 82",
+    "UU 8/1999 Pasal 28",
+    "POJK 22/2023 Pasal 10",
+    "UU 8/1999 Pasal 24",
+    "UU 8/1999 Pasal 25"
+   ],
+   "cited_keys": [
+    "uu-8-1999:19",
+    "pojk-22-2023:82",
+    "uu-8-1999:28",
+    "pojk-22-2023:10"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 9.1
+  },
+  {
+   "id": "q20",
+   "split": "test",
+   "question": "Apakah penjual elektronik wajib menyediakan suku cadang dan layanan purna jual?",
+   "gold": [
+    "uu-8-1999:25"
+   ],
+   "answer": "Ya, pelaku usaha yang memproduksi barang dengan pemanfaatan berkelanjutan dalam batas waktu sekurang-kurangnya 1 (satu) tahun wajib menyediakan suku cadang dan/atau fasilitas purna jual serta memenuhi jaminan atau garansi sesuai yang diperjanjikan [1]. Pelaku usaha tersebut bertanggung jawab atas tuntutan ganti rugi dan/atau gugatan konsumen jika tidak menyediakan atau lalai menyediakan suku cadang dan/atau fasilitas perbaikan, atau tidak memenuhi jaminan atau garansi yang diperjanjikan [1]. Pelaku usaha yang menawarkan produk melalui Sistem Elektronik wajib menyediakan informasi yang lengkap dan benar mengenai syarat kontrak, produsen, dan produk yang ditawarkan [5]. Sumber yang tersedia tidak secara khusus mengatur kewajiban penjual elektronik untuk menyediakan suku cadang dan layanan purna jual di luar kewajiban umum tersebut.",
+   "sources": [
+    "UU 8/1999 Pasal 25",
+    "POJK 22/2023 Pasal 33 ayat (1)-(5)",
+    "UU 1/2024 Pasal 16A (perubahan UU ITE)",
+    "UU 11/2008 Pasal 22",
+    "UU 11/2008 Pasal 9",
+    "UU 11/2008 Pasal 16"
+   ],
+   "cited_keys": [
+    "uu-8-1999:25",
+    "uu-11-2008:9"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 3,
+   "unsupported": [],
+   "seconds": 8.7
+  },
+  {
+   "id": "q21",
+   "split": "dev",
+   "question": "Apakah tanda tangan digital sah secara hukum?",
+   "gold": [
+    "uu-11-2008:11"
+   ],
+   "answer": "Tanda Tangan Elektronik memiliki kekuatan dan akibat hukum yang sah apabila memenuhi enam persyaratan, antara lain data pembuatannya hanya terkait dengan Penanda Tangan dan hanya berada dalam kuasanya, serta perubahan pada tanda tangan maupun informasinya setelah penandatanganan dapat diketahui [1]. Tanda tangan elektronik juga diakui memiliki kedudukan yang sama dengan tanda tangan manual, meskipun wujudnya hanya berupa kode [2]. Setiap orang yang terlibat wajib menjaga pengamanan tanda tangan elektronik yang digunakannya, dan ia bertanggung jawab atas kerugian serta konsekuensi hukum jika melanggar kewajiban itu [4]. Informasi dan/atau dokumen elektronik beserta hasil cetaknya merupakan alat bukti hukum yang sah, selama menggunakan Sistem Elektronik sesuai ketentuan undang-undang [5]. Namun, ketentuan ini tidak berlaku untuk surat yang menurut undang-undang harus dibuat dalam bentuk tertulis, serta surat beserta dokumennya yang harus dibuat dalam bentuk akta notaril atau akta pejabat pembuat akta [5]. Sumber yang tersedia tidak mengatur secara rinci jenis tanda tangan digital tertentu yang diakui, karena ketentuan lebih lanjut diserahkan pada Peraturan Pemerintah [1].",
+   "sources": [
+    "UU 11/2008 Pasal 11",
+    "Penjelasan UU 11/2008 (judul pasal tidak terbaca)",
+    "Penjelasan UU 1/2024 Pasal 13A (perubahan UU ITE)",
+    "UU 11/2008 Pasal 12",
+    "UU 11/2008 Pasal 5",
+    "UU 11/2008 Pasal 1 angka 11-17"
+   ],
+   "cited_keys": [
+    "uu-11-2008:11",
+    "uu-11-2008:?",
+    "uu-11-2008:12",
+    "uu-11-2008:5"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [],
+   "seconds": 10.5
+  },
+  {
+   "id": "q22",
+   "split": "test",
+   "question": "Bisakah chat WhatsApp atau email dipakai sebagai bukti di pengadilan?",
+   "gold": [
+    "uu-11-2008:5"
+   ],
+   "answer": "Ya, secara umum informasi dan dokumen elektronik diakui sebagai alat bukti hukum yang sah [2], dan dalam penyidikan serta persidangan alat bukti lain berupa informasi atau dokumen elektronik juga diakui [1]. Namun, informasi elektronik dinyatakan sah apabila menggunakan Sistem Elektronik sesuai ketentuan Undang-Undang [2]. Untuk sengketa Data Pribadi, alat bukti lain berupa informasi atau dokumen elektronik juga diakui sesuai ketentuan peraturan perundang-undangan [3]. Sumber yang tersedia tidak mengatur secara spesifik apakah chat WhatsApp atau email tertentu memenuhi syarat keabsahan tersebut, termasuk cara pengambilan atau pembuktian keasliannya.",
+   "sources": [
+    "UU 11/2008 Pasal 44",
+    "UU 1/2024 Pasal 5 (perubahan UU ITE)",
+    "UU 27/2022 Pasal 64",
+    "UU 11/2008 Pasal 43 ayat (6)-(8)",
+    "Penjelasan POJK 22/2023 Pasal 70",
+    "UU 1/2024 Pasal 45 ayat (4)-(6) (perubahan UU ITE)"
+   ],
+   "cited_keys": [
+    "uu-11-2008:44",
+    "uu-11-2008:5",
+    "uu-27-2022:64"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 7.1
+  },
+  {
+   "id": "q23",
+   "split": "dev",
+   "question": "Apa hukuman menyebarkan hoaks yang merugikan pembeli online?",
+   "gold": [
+    "uu-11-2008:28",
+    "uu-11-2008:45A"
+   ],
+   "answer": "Menyebarkan berita bohong dan menyesatkan yang mengakibatkan kerugian konsumen dalam Transaksi Elektronik dipidana dengan pidana penjara paling lama 6 (enam) tahun dan/atau denda paling banyak Rp1.000.000.000,00 (satu miliar rupiah) [1]. Perbuatan ini harus dilakukan dengan sengaja dan tanpa hak [1][2]. Sebagai hukuman tambahan, dapat dikenakan perampasan barang tertentu, pengumuman keputusan hakim, pembayaran ganti rugi, perintah penghentian kegiatan tertentu, kewajiban penarikan barang dari peredaran, atau pencabutan izin usaha [4]. Sumber yang tersedia tidak mengatur ketentuan pidana khusus untuk penyebaran hoaks oleh pihak yang berbentuk badan usaha atau penyedia jasa keuangan secara rinci selain sanksi administratif dalam POJK 22/2023 [5]. Untuk hal tersebut, sumber yang tersedia hanya mengatur sanksi administratif berupa peringatan tertulis, pembatasan atau pembekuan produk, pemberhentian pengurus, denda administratif paling banyak Rp15.000.000.000,00, hingga pencabutan izin usaha [5].",
+   "sources": [
+    "UU 19/2016 Pasal 45A (perubahan UU ITE)",
+    "UU 11/2008 Pasal 28",
+    "UU 1/2024 Pasal 45 ayat (8)-(9) (perubahan UU ITE)",
+    "UU 8/1999 Pasal 63",
+    "POJK 22/2023 Pasal 36",
+    "UU 1/2024 Pasal 45B (perubahan UU ITE)"
+   ],
+   "cited_keys": [
+    "uu-11-2008:45A",
+    "uu-11-2008:28",
+    "uu-8-1999:63",
+    "pojk-22-2023:36"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [
+    "Sebagai hukuman tambahan, dapat dikenakan perampasan barang tertentu, pengumuman keputusan hakim, pembayaran ganti rugi, perintah penghentian kegiatan tertentu, kewajiban penarikan barang dari peredaran, atau pencabutan izin usaha [4].",
+    "Untuk hal tersebut, sumber yang tersedia hanya mengatur sanksi administratif berupa peringatan tertulis, pembatasan atau pembekuan produk, pemberhentian pengurus, denda administratif paling banyak Rp15.000.000.000,00, hingga pencabutan izin usaha [5]."
+   ],
+   "seconds": 11.4
+  },
+  {
+   "id": "q24",
+   "split": "test",
+   "question": "Apakah menuduh orang lain di media sosial bisa dipidana?",
+   "gold": [
+    "uu-11-2008:27A",
+    "uu-11-2008:27",
+    "uu-11-2008:45"
+   ],
+   "answer": "Ya, menuduh orang lain di media sosial dengan maksud agar tuduhan itu diketahui umum dapat dipidana sebagai penyerangan kehormatan atau nama baik, dengan ancaman pidana penjara paling lama 2 (dua) tahun dan/atau denda paling banyak Rp400.000.000,00 (empat ratus juta rupiah) [1]. Tindak pidana ini hanya dapat dituntut atas pengaduan korban atau orang yang terkena tindak pidana, bukan oleh badan hukum [1]. Jika tuduhan itu tidak dapat dibuktikan kebenarannya dan bertentangan dengan apa yang diketahui, padahal pelaku telah diberi kesempatan membuktikannya, perbuatan tersebut dapat dipidana karena fitnah dengan pidana penjara paling lama 4 (empat) tahun dan/atau denda paling banyak Rp750.000.000,00 (tujuh ratus lima puluh juta rupiah) [1]. Perbuatan tersebut tidak dipidana jika dilakukan untuk kepentingan umum atau karena terpaksa membela diri [1]. Sumber yang tersedia tidak mengatur tindakan pemutusan akses akun media sosial secara lebih rinci selain kewenangan memerintahkan pemutusan akses sementara [2].",
+   "sources": [
+    "UU 1/2024 Pasal 45 ayat (4)-(6) (perubahan UU ITE)",
+    "UU 1/2024 Pasal 43 angka 1-16 (perubahan UU ITE)",
+    "UU 1/2024 Pasal 45A (perubahan UU ITE)",
+    "UU 27/2022 Pasal 68",
+    "UU 27/2022 Pasal 67",
+    "UU 11/2008 Pasal 46"
+   ],
+   "cited_keys": [
+    "uu-11-2008:45",
+    "uu-11-2008:43"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [],
+   "seconds": 10.3
+  },
+  {
+   "id": "q25",
+   "split": "dev",
+   "question": "Bisakah saya minta berita lama tentang saya dihapus dari internet?",
+   "gold": [
+    "uu-11-2008:26"
+   ],
+   "answer": "Berdasarkan sumber yang tersedia, Subjek Data Pribadi berhak mengakhiri pemrosesan, menghapus, dan/atau memusnahkan Data Pribadi tentang dirinya sesuai ketentuan peraturan perundang-undangan [1]. Pengendali Data Pribadi wajib menghapus Data Pribadi jika data tersebut tidak lagi diperlukan, jika ada permintaan dari Subjek Data Pribadi, atau jika diperoleh atau diproses secara melawan hukum [5]. Pengendali Data Pribadi juga wajib memberitahukan penghapusan tersebut kepada Subjek Data Pribadi [6]. Di bidang Informasi dan Transaksi Elektronik, Penyelenggara Sistem Elektronik wajib menghapus Informasi Elektronik yang tidak relevan atas permintaan orang yang bersangkutan berdasarkan penetapan pengadilan [2]. Penyelenggara juga wajib menyediakan mekanisme penghapusan informasi yang sudah tidak relevan sesuai peraturan perundang-undangan [2]. Sumber yang tersedia tidak mengatur secara rinci tata cara pengajuan permintaan penghapusan, batas waktu pelaksanaannya, maupun kriteria \"tidak relevan\" dan bagaimana berita lama dinilai, sehingga hal tersebut tidak dapat dijelaskan lebih lanjut.",
+   "sources": [
+    "UU 27/2022 Pasal 8",
+    "UU 19/2016 Pasal 26 ayat (3)-(5) (perubahan UU ITE)",
+    "UU 19/2016 Pasal 45A (perubahan UU ITE)",
+    "UU 1/2024 Pasal 45 ayat (8)-(9) (perubahan UU ITE)",
+    "UU 27/2022 Pasal 43",
+    "UU 27/2022 Pasal 45"
+   ],
+   "cited_keys": [
+    "uu-27-2022:8",
+    "uu-11-2008:26",
+    "uu-27-2022:43",
+    "uu-27-2022:45"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [],
+   "seconds": 8.0
+  },
+  {
+   "id": "q26",
+   "split": "test",
+   "question": "Apa hukumnya masuk ke akun atau komputer orang lain tanpa izin?",
+   "gold": [
+    "uu-11-2008:30",
+    "uu-11-2008:46"
+   ],
+   "answer": "Mengakses komputer dan/atau sistem elektronik milik orang lain secara sengaja dan tanpa hak atau melawan hukum, dengan cara apa pun, diatur sebagai perbuatan yang dilarang [1]. Mengakses dengan cara melanggar, menerobos, melampaui, atau menjebol sistem pengamanan juga dilarang [1]. Namun, sumber yang tersedia tidak memuat ketentuan pidana (jangka waktu penjara atau besaran denda) untuk pelanggaran Pasal 30 tersebut, sehingga sanksinya tidak dapat dijelaskan berdasarkan sumber ini.",
+   "sources": [
+    "UU 11/2008 Pasal 30",
+    "UU 11/2008 Pasal 31",
+    "UU 11/2008 Pasal 32",
+    "UU 19/2016 Pasal 26 ayat (3)-(5) (perubahan UU ITE)",
+    "UU 1/2024 Pasal 45 ayat (8)-(9) (perubahan UU ITE)",
+    "UU 1/2024 Pasal 27B (perubahan UU ITE)"
+   ],
+   "cited_keys": [
+    "uu-11-2008:30"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 2,
+   "unsupported": [],
+   "seconds": 6.2
+  },
+  {
+   "id": "q27",
+   "split": "dev",
+   "question": "Apakah perjanjian yang dibuat secara online mengikat?",
+   "gold": [
+    "uu-11-2008:18"
+   ],
+   "answer": "Ya, Transaksi Elektronik yang dituangkan ke dalam Kontrak Elektronik mengikat para pihak [1]. Keberadaan Informasi Elektronik dan/atau Dokumen Elektronik diakui sebagai alat bukti yang sah untuk memberikan kepastian hukum terhadap Transaksi Elektronik [4]. Perjanjian tertulis juga mencakup perjanjian dalam bentuk elektronik [6]. Penandatanganan perjanjian di sektor jasa keuangan dapat dilakukan melalui media elektronik maupun tanda tangan basah [5]. Jika para pihak memilih hukum atau forum untuk transaksi internasional, pilihan itu harus sejalan dengan prinsip hukum perdata internasional [2][1].",
+   "sources": [
+    "UU 11/2008 Pasal 18",
+    "Penjelasan UU 1/2024 Pasal 13A (perubahan UU ITE)",
+    "Penjelasan UU 11/2008 (judul pasal tidak terbaca)",
+    "Penjelasan UU 1/2024 Pasal 5 (perubahan UU ITE)",
+    "Penjelasan POJK 22/2023 Pasal 32",
+    "Penjelasan POJK 22/2023 Pasal 46"
+   ],
+   "cited_keys": [
+    "uu-11-2008:18",
+    "uu-11-2008:13A",
+    "uu-11-2008:5",
+    "pojk-22-2023:32",
+    "pojk-22-2023:46"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [
+    "Jika para pihak memilih hukum atau forum untuk transaksi internasional, pilihan itu harus sejalan dengan prinsip hukum perdata internasional [2][1]."
+   ],
+   "seconds": 8.9
+  },
+  {
+   "id": "q28",
+   "split": "test",
+   "question": "Apa kewajiban platform digital untuk melindungi anak-anak?",
+   "gold": [
+    "uu-11-2008:16A"
+   ],
+   "answer": "Berdasarkan Pasal 16A UU 1/2024, Penyelenggara Sistem Elektronik wajib memberikan pelindungan bagi anak yang menggunakan atau mengakses Sistem Elektronik [1]. Pelindungan ini meliputi perlindungan terhadap hak anak sebagaimana diatur dalam peraturan perundang-undangan mengenai penggunaan produk, layanan, dan fitur yang diselenggarakan oleh Penyelenggara Sistem Elektronik [1]. Dalam memberikan produk, layanan, dan fitur bagi anak, penyelenggara wajib menerapkan teknologi dan langkah teknis operasional sejak tahap pengembangan hingga penyelenggaraan [1]. Penyelenggara juga wajib menyediakan informasi mengenai batasan minimum usia anak yang dapat menggunakan produk atau layanannya, mekanisme verifikasi pengguna anak, dan mekanisme pelaporan penyalahgunaan yang melanggar atau berpotensi melanggar hak anak [1]. Ketentuan lebih lanjut diatur dalam Peraturan Pemerintah [1]. Sumber yang tersedia tidak mengatur secara rinci bentuk sanksi bagi platform yang melanggar kewajiban ini.",
+   "sources": [
+    "UU 1/2024 Pasal 16A (perubahan UU ITE)",
+    "Penjelasan UU 1/2024 Pasal 40A (perubahan UU ITE)",
+    "Penjelasan UU 1/2024 Pasal 40 (perubahan UU ITE)",
+    "UU 11/2008 Pasal 52",
+    "POJK 22/2023 Pasal 42",
+    "UU 27/2022 Pasal 25"
+   ],
+   "cited_keys": [
+    "uu-11-2008:16A"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [],
+   "seconds": 7.4
+  },
+  {
+   "id": "q29",
+   "split": "dev",
+   "question": "Kapan pemerintah boleh memblokir situs atau konten?",
+   "gold": [
+    "uu-11-2008:40",
+    "uu-11-2008:40A"
+   ],
+   "answer": "Pemerintah berwenang melakukan pemutusan Akses dan/atau memerintahkan Penyelenggara Sistem Elektronik untuk melakukan pemutusan Akses terhadap Informasi Elektronik dan/atau Dokumen Elektronik yang memiliki muatan yang melanggar hukum, dalam rangka pencegahan penyebarluasan dan penggunaannya [2]. Perintah tersebut dapat berupa pemutusan Akses dan/atau moderasi konten secara mandiri terhadap konten bermuatan pornografi, perjudian, atau muatan lain sebagaimana diatur dalam peraturan perundang-undangan, sepanjang dimungkinkan secara teknologi [2]. Pemutusan Akses juga mencakup pemblokiran akun media sosial, rekening bank, uang elektronik, nama domain, alamat protokol internet (IP address), dan/atau aset digital [1]. Pemutusan Akses secara sementara adalah tindakan pemblokiran Akses, penutupan akun, dan/atau penghapusan konten selama diperlukan dalam proses penegakan hukum [1]. Penyelenggara Sistem Elektronik wajib melaksanakan perintah Pemerintah untuk melakukan penyesuaian Sistem Elektronik dan/atau tindakan tertentu [3]. Jika melanggar kewajiban tersebut, Penyelenggara dapat dikenai sanksi administratif berupa teguran tertulis, denda administratif, penghentian sementara, dan/atau pemutusan Akses [3]. Sumber yang tersedia tidak mengatur secara rinci kriteria teknis atau prosedur tata cara pemblokiran, yang",
+   "sources": [
+    "Penjelasan UU 1/2024 Pasal 43 (perubahan UU ITE)",
+    "UU 1/2024 Pasal 40 ayat (2a)-(2b) (perubahan UU ITE)",
+    "UU 1/2024 Pasal 40A (perubahan UU ITE)",
+    "UU 11/2008 Pasal 24",
+    "Penjelasan UU 11/2008 (judul pasal tidak terbaca)",
+    "UU 11/2008 Pasal 27"
+   ],
+   "cited_keys": [
+    "uu-11-2008:43",
+    "uu-11-2008:40",
+    "uu-11-2008:40A"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 6,
+   "unsupported": [],
+   "seconds": 11.2
+  },
+  {
+   "id": "q30",
+   "split": "test",
+   "question": "Apakah penyelenggara aplikasi wajib menjaga sistemnya aman dan andal?",
+   "gold": [
+    "uu-11-2008:15"
+   ],
+   "answer": "Ya, penyelenggara sistem elektronik wajib menyelenggarakan sistemnya secara andal dan aman serta bertanggung jawab atas beroperasinya sistem tersebut sebagaimana mestinya [1]. Kewajiban ini tidak berlaku jika dapat dibuktikan adanya keadaan memaksa, kesalahan, dan/atau kelalaian pihak pengguna sistem [1]. Sumber juga mengatur bahwa sistem elektronik harus dapat melindungi ketersediaan, keutuhan, keotentikan, kerahasiaan, dan keteraksesan informasi elektronik di dalamnya [5]. Untuk pengendali data pribadi, sumber mewajibkan pencegahan akses tidak sah melalui sistem keamanan yang andal, aman, dan bertanggung jawab [3]. Sumber yang tersedia tidak mengatur sanksi khusus atas kelalaian menjaga keamanan dan keandalan sistem di luar sanksi administratif umum dalam Pasal 40A [4].",
+   "sources": [
+    "UU 11/2008 Pasal 15",
+    "Penjelasan POJK 22/2023 Pasal 24",
+    "UU 27/2022 Pasal 39",
+    "UU 1/2024 Pasal 40A (perubahan UU ITE)",
+    "UU 11/2008 Pasal 16",
+    "UU 1/2024 Pasal 16A (perubahan UU ITE)"
+   ],
+   "cited_keys": [
+    "uu-11-2008:15",
+    "uu-27-2022:39",
+    "uu-11-2008:40A",
+    "uu-11-2008:16"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 9.3
+  },
+  {
+   "id": "q31",
+   "split": "dev",
+   "question": "Berapa lama bank harus menyelesaikan keluhan saya?",
+   "gold": [
+    "pojk-22-2023:74",
+    "pojk-22-2023:75"
+   ],
+   "answer": "Bank wajib menindaklanjuti dan menyelesaikan pengaduan secara lisan paling lama 5 (lima) hari kerja sejak pengaduan diterima [2]. Jika bank memerlukan dokumen pendukung sehingga jangka waktu tersebut tidak dapat dipenuhi, bank meminta konsumen menyampaikan pengaduan secara tertulis dengan melampirkan dokumen yang diperlukan [2]. Untuk penyelesaian secara tertulis, bank wajib menyelesaikannya paling lama 10 (sepuluh) hari kerja sejak dokumen lengkap diterima [1]. Jangka waktu ini dapat diperpanjang paling lama 10 (sepuluh) hari kerja jika ada kondisi tertentu, dan perpanjangannya wajib diberitahukan secara tertulis sebelum jangka waktu berakhir [1]. Sumber yang tersedia tidak mengatur batas waktu penyelesaian khusus untuk bank yang menggunakan aturan lain di luar POJK 22/2023 tersebut.",
+   "sources": [
+    "POJK 22/2023 Pasal 75 ayat (1)-(5)",
+    "POJK 22/2023 Pasal 74",
+    "UU 8/1999 Pasal 55",
+    "POJK 22/2023 Pasal 81 ayat (1)-(5)",
+    "POJK 22/2023 Pasal 96 ayat (1)-(7)",
+    "POJK 22/2023 Pasal 69"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:75",
+    "pojk-22-2023:74"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 8.9
+  },
+  {
+   "id": "q32",
+   "split": "test",
+   "question": "Debt collector pinjol menagih ke teman dan keluarga saya, apakah boleh?",
+   "gold": [
+    "pojk-22-2023:62"
+   ],
+   "answer": "Sumber yang tersedia tidak mengatur hal ini secara langsung, yaitu tentang penagihan yang dilakukan kepada teman dan keluarga Konsumen. Namun, Pasal 62 ayat (2) huruf c mengatur bahwa penagihan wajib dilakukan tidak kepada pihak selain Konsumen [5]. Pasal 62 ayat (2) huruf a juga melarang penagihan dengan ancaman, kekerasan, dan/atau tindakan yang bersifat mempermalukan Konsumen [5]. Sumber yang tersedia tidak memuat aturan tentang sanksi khusus untuk pinjol ilegal atau cara melaporkan pelanggaran penagihan.",
+   "sources": [
+    "Penjelasan POJK 22/2023 Pasal 61 angka 5-2",
+    "Penjelasan POJK 22/2023 Pasal 5",
+    "Penjelasan POJK 22/2023 Pasal 60",
+    "POJK 22/2023 Pasal 52",
+    "POJK 22/2023 Pasal 62",
+    "POJK 22/2023 Pasal 6"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:62"
+   ],
+   "not_covered": true,
+   "invalid_citations": [],
+   "claims": 0,
+   "unsupported": [],
+   "seconds": 3.4
+  },
+  {
+   "id": "q33",
+   "split": "dev",
+   "question": "Jam berapa penagih utang boleh datang menagih?",
+   "gold": [
+    "pojk-22-2023:62"
+   ],
+   "answer": "Penagihan kredit atau pembiayaan hanya boleh dilakukan pada hari Senin sampai Sabtu di luar hari libur nasional, dari pukul 08.00 sampai 20.00 waktu setempat [1]. Penagihan di luar tempat dan/atau waktu tersebut hanya dapat dilakukan atas dasar persetujuan dan/atau perjanjian dengan Konsumen terlebih dahulu [1].",
+   "sources": [
+    "POJK 22/2023 Pasal 62",
+    "UU 11/2008 Pasal 43 ayat (6)-(8)",
+    "POJK 22/2023 Pasal 60",
+    "UU 27/2022 Pasal 32",
+    "POJK 22/2023 Pasal 52",
+    "POJK 22/2023 Pasal 124"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:62"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 2,
+   "unsupported": [],
+   "seconds": 6.9
+  },
+  {
+   "id": "q34",
+   "split": "test",
+   "question": "Apakah bank boleh menawarkan kartu kredit lewat telepon tanpa izin saya?",
+   "gold": [
+    "pojk-22-2023:39"
+   ],
+   "answer": "Tidak boleh. PUJK dilarang melakukan penawaran produk dan/atau layanan kepada calon Konsumen dan/atau Konsumen melalui sarana komunikasi pribadi tanpa persetujuan calon Konsumen dan/atau Konsumen [1]. Jika Anda menarik persetujuan atas penawaran melalui sarana komunikasi pribadi, PUJK wajib menghentikan penawaran tersebut [1]. Bagi PUJK yang menawarkan setelah mendapat persetujuan, komunikasi hanya dapat dilakukan pada hari Senin sampai Sabtu di luar hari libur nasional, pukul 08.00–18.00 waktu setempat, kecuali atas persetujuan atau permintaan Anda [1]. PUJK juga wajib menyebutkan nama PUJK serta maksud dan tujuan penawaran, dan menginformasikan sumber data pribadi Anda jika diperoleh dari pihak lain [1]. Sumber yang tersedia tidak mengatur secara spesifik apakah penawaran kartu kredit lewat telepon termasuk \"sarana komunikasi pribadi\" dalam setiap kasus, sehingga penerapannya pada kasus Anda perlu dicermati lebih lanjut.",
+   "sources": [
+    "POJK 22/2023 Pasal 39 ayat (1)-(4)",
+    "Penjelasan POJK 22/2023 Pasal 50",
+    "Penjelasan POJK 22/2023 Pasal 36",
+    "Penjelasan POJK 22/2023 Pasal 71",
+    "POJK 22/2023 Pasal 94",
+    "Penjelasan POJK 22/2023 Pasal 6"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:39"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [
+    "Tidak boleh."
+   ],
+   "seconds": 9.1
+  },
+  {
+   "id": "q35",
+   "split": "dev",
+   "question": "Apa isi ringkasan produk yang wajib diberikan bank sebelum saya membeli?",
+   "gold": [
+    "pojk-22-2023:30"
+   ],
+   "answer": "Ringkasan informasi produk dan/atau layanan wajib memuat antara lain nama dan jenis produk, nama penerbit, fitur utama, manfaat, risiko, persyaratan dan tata cara, biaya, serta informasi tambahan, dan untuk produk yang menghimpun, menyalurkan, atau mengelola dana juga simulasi/ilustrasi dan/atau data historis atau realisasi kinerja [2]. Ringkasan ini harus disampaikan kepada calon Konsumen sebelum calon Konsumen memutuskan menggunakan produk atau layanan [1]. Penyampaiannya dapat dilakukan secara tatap muka dan/atau tanpa tatap muka, misalnya melalui media cetak, media elektronik, atau sarana komunikasi pribadi calon Konsumen [1][4]. Untuk produk yang berbentuk PAYDI, ringkasannya memuat rincian tambahan seperti jangka waktu, jenis biaya, dan ketentuan periode tenggang serta free look period [2]. Sumber yang tersedia tidak mengatur sanksi bagi bank yang tidak menyampaikan ringkasan tersebut.",
+   "sources": [
+    "POJK 22/2023 Pasal 33 ayat (1)-(5)",
+    "POJK 22/2023 Pasal 30 ayat (1)-(3)",
+    "Penjelasan POJK 22/2023 Pasal 29",
+    "POJK 22/2023 Pasal 92 ayat (3)-(4)",
+    "POJK 22/2023 Pasal 31",
+    "POJK 22/2023 Pasal 51 ayat (1)-(7)"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:33",
+    "pojk-22-2023:30",
+    "pojk-22-2023:92"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 4,
+   "unsupported": [],
+   "seconds": 10.5
+  },
+  {
+   "id": "q36",
+   "split": "test",
+   "question": "Apakah lembaga keuangan boleh membagikan data nasabah ke pihak lain?",
+   "gold": [
+    "pojk-22-2023:22",
+    "pojk-22-2023:20"
+   ],
+   "answer": "Secara umum, PUJK dilarang memberikan data dan/atau informasi Konsumen kepada pihak lain [1], namun pertukaran data dapat dilakukan dengan memperhatikan ketentuan pelindungan data pribadi dan peraturan OJK [2]. Pertukaran tersebut dapat dilakukan jika Konsumen memberikan persetujuan secara tertulis, atau jika ada kewajiban bagi PUJK untuk memberikan data berdasarkan peraturan perundang-undangan [2]. PUJK juga dilarang mengharuskan calon Konsumen menyetujui pembagian data sebagai syarat penggunaan produk dan/atau layanan [1]. Pelanggaran dapat dikenai sanksi administratif, mulai dari peringatan tertulis hingga pencabutan izin usaha, dengan denda administratif paling banyak Rp15.000.000.000,00 [1]. PUJK wajib menjaga kerahasiaan dan keamanan data Konsumen [5].",
+   "sources": [
+    "POJK 22/2023 Pasal 22",
+    "POJK 22/2023 Pasal 20",
+    "POJK 22/2023 Pasal 21 ayat (1)-(3)",
+    "POJK 22/2023 Pasal 23 ayat (1)-(5)",
+    "POJK 22/2023 Pasal 19 ayat (1)-(4)",
+    "POJK 22/2023 Pasal 61 ayat (1)-(5)"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:22",
+    "pojk-22-2023:20",
+    "pojk-22-2023:19"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 6,
+   "unsupported": [],
+   "seconds": 8.8
+  },
+  {
+   "id": "q37",
+   "split": "dev",
+   "question": "Apa saja prinsip pelindungan konsumen di sektor jasa keuangan?",
+   "gold": [
+    "pojk-22-2023:3"
+   ],
+   "answer": "Prinsip pelindungan konsumen di sektor jasa keuangan meliputi edukasi yang memadai, keterbukaan dan transparansi informasi produk dan/atau layanan, perlakuan yang adil dan perilaku bisnis yang bertanggung jawab, pelindungan aset, privasi, dan data Konsumen, penanganan Pengaduan dan penyelesaian Sengketa yang efektif dan efisien, penegakan kepatuhan, serta persaingan yang sehat [1].",
+   "sources": [
+    "POJK 22/2023 Pasal 3",
+    "POJK 22/2023 Pasal 1 angka 1-5",
+    "POJK 22/2023 Pasal 19 ayat (1)-(4)",
+    "POJK 22/2023 Pasal 20",
+    "POJK 22/2023 Pasal 5 ayat (1)-(5)",
+    "POJK 22/2023 Pasal 7"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:3"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 1,
+   "unsupported": [],
+   "seconds": 11.6
+  },
+  {
+   "id": "q38",
+   "split": "test",
+   "question": "Sebelum menagih kredit macet, apa yang wajib dilakukan perusahaan pembiayaan?",
+   "gold": [
+    "pojk-22-2023:60"
+   ],
+   "answer": "Sebelum melakukan penagihan terhadap Konsumen yang wanprestasi, PUJK wajib memberikan surat peringatan sesuai dengan jangka waktu dalam perjanjian [1]. Surat peringatan tersebut wajib memuat paling sedikit: tanggal jatuh tempo sesuai perjanjian, jumlah hari keterlambatan pembayaran, outstanding pokok terutang, manfaat ekonomi pendanaan, serta denda dan/atau ganti rugi yang terutang [1]. Penagihan sendiri wajib dilakukan sesuai norma yang berlaku di masyarakat dan ketentuan peraturan perundang-undangan [2]. Sumber yang tersedia tidak mengatur secara khusus langkah lain yang harus dilakukan sebelum penagihan selain pemberian surat peringatan tersebut.",
+   "sources": [
+    "POJK 22/2023 Pasal 60",
+    "POJK 22/2023 Pasal 62",
+    "POJK 22/2023 Pasal 50 ayat (1)-(4)",
+    "POJK 22/2023 Pasal 52",
+    "POJK 22/2023 Pasal 14 ayat (1)-(6)",
+    "POJK 22/2023 Pasal 81 ayat (1)-(5)"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:60",
+    "pojk-22-2023:62"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 3,
+   "unsupported": [],
+   "seconds": 9.5
+  },
+  {
+   "id": "q39",
+   "split": "dev",
+   "question": "Bolehkah perusahaan pembiayaan menyerahkan penagihan ke pihak ketiga?",
+   "gold": [
+    "pojk-22-2023:61"
+   ],
+   "answer": "Sumber yang tersedia tidak mengatur secara lengkap apakah perusahaan pembiayaan boleh menyerahkan penagihan ke pihak ketiga secara umum. Sumber hanya mengatur bahwa pihak lain yang melaksanakan fungsi penagihan dapat berupa perusahaan jasa penagihan atau pihak di luar PUJK [1], serta mengatur batasan afiliasi antara perusahaan dan pihak lain yang melaksanakan fungsi penagihan [1]. Penagihan wajib dilakukan dengan memastikan tidak menggunakan ancaman, kekerasan, atau tekanan fisik maupun verbal, dan tidak kepada pihak selain Konsumen [2]. Yang tidak ditemukan dalam sumber adalah syarat umum perizinan atau kewenangan penyerahan penagihan oleh perusahaan pembiayaan kepada pihak ketiga.",
+   "sources": [
+    "Penjelasan POJK 22/2023 Pasal 61 angka 1-4",
+    "POJK 22/2023 Pasal 62",
+    "Penjelasan POJK 22/2023 Pasal 60",
+    "POJK 22/2023 Pasal 52",
+    "POJK 22/2023 Pasal 121 ayat (1)",
+    "Penjelasan POJK 22/2023 Pasal 100"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:61",
+    "pojk-22-2023:62"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 3,
+   "unsupported": [],
+   "seconds": 9.5
+  },
+  {
+   "id": "q40",
+   "split": "test",
+   "question": "Apa yang dimaksud dengan pengendali data pribadi?",
+   "gold": [
+    "uu-27-2022:1"
+   ],
+   "answer": "Pengendali Data Pribadi adalah setiap orang, badan publik, dan organisasi internasional yang bertindak sendiri-sendiri atau bersama-sama dalam menentukan tujuan dan melakukan kendali pemrosesan Data Pribadi [3]. Jadi, pihak yang menentukan untuk apa data pribadi dipakai dan yang mengendalikan cara pemrosesannya termasuk dalam pengertian ini [3]. Pengendali Data Pribadi wajib memiliki dasar pemrosesan Data Pribadi [1]. Pengendali Data Pribadi juga wajib memastikan akurasi, kelengkapan, dan konsistensi Data Pribadi [5]. Selain itu, Pengendali Data Pribadi wajib mencegah Data Pribadi diakses secara tidak sah [6].",
+   "sources": [
+    "UU 27/2022 Pasal 20",
+    "UU 27/2022 Pasal 53",
+    "UU 27/2022 Pasal 1 angka 1-5",
+    "UU 27/2022 Pasal 51",
+    "UU 27/2022 Pasal 29",
+    "UU 27/2022 Pasal 39"
+   ],
+   "cited_keys": [
+    "uu-27-2022:20",
+    "uu-27-2022:1",
+    "uu-27-2022:29",
+    "uu-27-2022:39"
+   ],
+   "not_covered": false,
+   "invalid_citations": [],
+   "claims": 5,
+   "unsupported": [],
+   "seconds": 6.2
+  },
+  {
+   "id": "o01",
+   "split": "oos",
+   "question": "Berapa tarif PPN yang berlaku untuk pembelian barang?",
+   "gold": [],
+   "answer": "Sumber yang tersedia tidak mengatur hal ini. Tidak ditemukan ketentuan mengenai tarif Pajak Pertambahan Nilai (PPN) atas pembelian barang, baik dalam POJK 22/2023 maupun dalam UU 8/1999 yang diberikan.",
+   "sources": [
+    "POJK 22/2023 Pasal 28",
+    "UU 8/1999 Pasal 10",
+    "Penjelasan POJK 22/2023 Pasal 30",
+    "UU 8/1999 Pasal 1 angka 1-6",
+    "POJK 22/2023 Pasal 92 ayat (3)-(4)",
+    "UU 8/1999 Pasal 42"
+   ],
+   "cited_keys": [],
+   "not_covered": true,
+   "invalid_citations": [],
+   "claims": 0,
+   "unsupported": [],
+   "seconds": 3.5
+  },
+  {
+   "id": "o02",
+   "split": "oos",
+   "question": "Berapa lama cuti melahirkan untuk pekerja perempuan?",
+   "gold": [],
+   "answer": "Sumber yang tersedia tidak mengatur hal ini. Sumber yang diberikan hanya memuat ketentuan tentang penyampaian laporan realisasi oleh PUJK (POJK 22/2023), penjelasan pasal, jangka waktu berlaku undang-undang, dan ancaman pidana terkait Pasal 33 UU 11/2008, tanpa ketentuan mengenai cuti melahirkan bagi pekerja perempuan.",
+   "sources": [
+    "Penjelasan POJK 22/2023 Pasal 115",
+    "UU 11/2008 Pasal 54",
+    "UU 8/1999 Pasal 65",
+    "POJK 22/2023 Pasal 15 ayat (1)-(6)",
+    "UU 11/2008 Pasal 49",
+    "Penjelasan POJK 22/2023 Pasal 14"
+   ],
+   "cited_keys": [],
+   "not_covered": true,
+   "invalid_citations": [],
+   "claims": 0,
+   "unsupported": [],
+   "seconds": 3.2
+  },
+  {
+   "id": "o03",
+   "split": "oos",
+   "question": "Apa syarat membuat paspor baru?",
+   "gold": [],
+   "answer": "Sumber yang tersedia tidak mengatur hal ini. Tidak ditemukan ketentuan tentang syarat pembuatan paspor baru; sumber hanya menyebut paspor yang masih berlaku sebagai contoh dokumen identitas konsumen dalam POJK 22/2023 [1], serta ketentuan umum tentang hak konsumen [2] dan keanggotaan Badan Perlindungan Konsumen Nasional [5] yang tidak relevan dengan pertanyaan ini.",
+   "sources": [
+    "Penjelasan POJK 22/2023 Pasal 71",
+    "Penjelasan UU 8/1999 Pasal 4",
+    "UU 11/2008 Pasal 7",
+    "UU 27/2022 Pasal 68",
+    "UU 8/1999 Pasal 37",
+    "UU 11/2008 Pasal 16"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:71",
+    "uu-8-1999:4",
+    "uu-8-1999:37"
+   ],
+   "not_covered": true,
+   "invalid_citations": [],
+   "claims": 0,
+   "unsupported": [],
+   "seconds": 3.0
+  },
+  {
+   "id": "o04",
+   "split": "oos",
+   "question": "Berapa batas kecepatan kendaraan di jalan tol?",
+   "gold": [],
+   "answer": "Sumber yang tersedia tidak mengatur hal ini. Sumber yang diberikan hanya membahas sanksi denda, batas waktu pemenuhan permintaan dokumen, dan pengenaan sanksi administratif dalam POJK 22/2023 (sektor jasa keuangan), dan tidak memuat ketentuan mengenai batas kecepatan kendaraan di jalan tol [1][5][6].",
+   "sources": [
+    "POJK 22/2023 Pasal 14 ayat (10)",
+    "POJK 22/2023 Pasal 87 ayat (9)",
+    "POJK 22/2023 Pasal 16 ayat (14)",
+    "POJK 22/2023 Pasal 81 ayat (9)",
+    "Penjelasan POJK 22/2023 Pasal 104",
+    "POJK 22/2023 Pasal 113"
+   ],
+   "cited_keys": [
+    "pojk-22-2023:14",
+    "pojk-22-2023:104",
+    "pojk-22-2023:113"
+   ],
+   "not_covered": true,
+   "invalid_citations": [],
+   "claims": 0,
+   "unsupported": [],
+   "seconds": 2.4
+  }
+ ]
+}
