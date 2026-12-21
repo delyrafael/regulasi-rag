@@ -1,0 +1,44 @@
+{"id": "q01", "split": "dev", "question": "Kalau data pribadi saya bocor, berapa lama perusahaan wajib memberi tahu saya?", "gold": ["uu-27-2022:46"]}
+{"id": "q02", "split": "test", "question": "Bisakah saya meminta aplikasi menghapus semua data tentang saya?", "gold": ["uu-27-2022:8", "uu-27-2022:43"]}
+{"id": "q03", "split": "dev", "question": "Data apa saja yang dianggap sensitif, seperti data kesehatan atau biometrik?", "gold": ["uu-27-2022:4"]}
+{"id": "q04", "split": "test", "question": "Apakah aplikasi boleh mengumpulkan data anak tanpa izin orang tuanya?", "gold": ["uu-27-2022:25"]}
+{"id": "q05", "split": "dev", "question": "Kapan sebuah perusahaan harus punya petugas khusus pelindungan data?", "gold": ["uu-27-2022:53"]}
+{"id": "q06", "split": "test", "question": "Bolehkah perusahaan mengirim data pelanggan ke server di luar negeri?", "gold": ["uu-27-2022:56"]}
+{"id": "q07", "split": "dev", "question": "Hukuman administratif apa yang bisa dijatuhkan kalau perusahaan melanggar aturan data pribadi?", "gold": ["uu-27-2022:57"]}
+{"id": "q08", "split": "test", "question": "Berapa lama masa penyesuaian bagi perusahaan setelah UU data pribadi berlaku?", "gold": ["uu-27-2022:74"]}
+{"id": "q09", "split": "dev", "question": "Selain persetujuan, atas dasar apa perusahaan boleh memproses data saya?", "gold": ["uu-27-2022:20"]}
+{"id": "q10", "split": "test", "question": "Kalau data saya disalahgunakan, bisakah saya menuntut ganti rugi?", "gold": ["uu-27-2022:12"]}
+{"id": "q11", "split": "dev", "question": "Kalau data saya di aplikasi salah, berapa lama mereka harus memperbaikinya?", "gold": ["uu-27-2022:30"]}
+{"id": "q12", "split": "test", "question": "Apa saja hak saya sebagai pembeli?", "gold": ["uu-8-1999:4"]}
+{"id": "q13", "split": "dev", "question": "Toko menulis 'barang yang sudah dibeli tidak dapat dikembalikan', apakah itu boleh?", "gold": ["uu-8-1999:18"]}
+{"id": "q14", "split": "test", "question": "Berapa hari penjual harus mengganti barang yang rusak?", "gold": ["uu-8-1999:19"]}
+{"id": "q15", "split": "dev", "question": "Apa saja kewajiban penjual terhadap pembeli?", "gold": ["uu-8-1999:7"]}
+{"id": "q16", "split": "test", "question": "Iklan yang menipu soal harga atau diskon, apa aturannya?", "gold": ["uu-8-1999:9", "uu-8-1999:10"]}
+{"id": "q17", "split": "dev", "question": "Berapa ancaman penjara bagi pelaku usaha yang melanggar larangan perlindungan konsumen?", "gold": ["uu-8-1999:62"]}
+{"id": "q18", "split": "test", "question": "Ke mana saya bisa menyelesaikan sengketa dengan penjual di luar pengadilan?", "gold": ["uu-8-1999:45", "uu-8-1999:47", "uu-8-1999:49", "uu-8-1999:52"]}
+{"id": "q19", "split": "dev", "question": "Siapa yang harus membuktikan ada atau tidaknya kesalahan kalau konsumen menuntut ganti rugi?", "gold": ["uu-8-1999:28"]}
+{"id": "q20", "split": "test", "question": "Apakah penjual elektronik wajib menyediakan suku cadang dan layanan purna jual?", "gold": ["uu-8-1999:25"]}
+{"id": "q21", "split": "dev", "question": "Apakah tanda tangan digital sah secara hukum?", "gold": ["uu-11-2008:11"]}
+{"id": "q22", "split": "test", "question": "Bisakah chat WhatsApp atau email dipakai sebagai bukti di pengadilan?", "gold": ["uu-11-2008:5"]}
+{"id": "q23", "split": "dev", "question": "Apa hukuman menyebarkan hoaks yang merugikan pembeli online?", "gold": ["uu-11-2008:28", "uu-11-2008:45A"]}
+{"id": "q24", "split": "test", "question": "Apakah menuduh orang lain di media sosial bisa dipidana?", "gold": ["uu-11-2008:27A", "uu-11-2008:27", "uu-11-2008:45"]}
+{"id": "q25", "split": "dev", "question": "Bisakah saya minta berita lama tentang saya dihapus dari internet?", "gold": ["uu-11-2008:26"]}
+{"id": "q26", "split": "test", "question": "Apa hukumnya masuk ke akun atau komputer orang lain tanpa izin?", "gold": ["uu-11-2008:30", "uu-11-2008:46"]}
+{"id": "q27", "split": "dev", "question": "Apakah perjanjian yang dibuat secara online mengikat?", "gold": ["uu-11-2008:18"]}
+{"id": "q28", "split": "test", "question": "Apa kewajiban platform digital untuk melindungi anak-anak?", "gold": ["uu-11-2008:16A"]}
+{"id": "q29", "split": "dev", "question": "Kapan pemerintah boleh memblokir situs atau konten?", "gold": ["uu-11-2008:40", "uu-11-2008:40A"]}
+{"id": "q30", "split": "test", "question": "Apakah penyelenggara aplikasi wajib menjaga sistemnya aman dan andal?", "gold": ["uu-11-2008:15"]}
+{"id": "q31", "split": "dev", "question": "Berapa lama bank harus menyelesaikan keluhan saya?", "gold": ["pojk-22-2023:74", "pojk-22-2023:75"]}
+{"id": "q32", "split": "test", "question": "Debt collector pinjol menagih ke teman dan keluarga saya, apakah boleh?", "gold": ["pojk-22-2023:62"]}
+{"id": "q33", "split": "dev", "question": "Jam berapa penagih utang boleh datang menagih?", "gold": ["pojk-22-2023:62"]}
+{"id": "q34", "split": "test", "question": "Apakah bank boleh menawarkan kartu kredit lewat telepon tanpa izin saya?", "gold": ["pojk-22-2023:39"]}
+{"id": "q35", "split": "dev", "question": "Apa isi ringkasan produk yang wajib diberikan bank sebelum saya membeli?", "gold": ["pojk-22-2023:30"]}
+{"id": "q36", "split": "test", "question": "Apakah lembaga keuangan boleh membagikan data nasabah ke pihak lain?", "gold": ["pojk-22-2023:22", "pojk-22-2023:20"]}
+{"id": "q37", "split": "dev", "question": "Apa saja prinsip pelindungan konsumen di sektor jasa keuangan?", "gold": ["pojk-22-2023:3"]}
+{"id": "q38", "split": "test", "question": "Sebelum menagih kredit macet, apa yang wajib dilakukan perusahaan pembiayaan?", "gold": ["pojk-22-2023:60"]}
+{"id": "q39", "split": "dev", "question": "Bolehkah perusahaan pembiayaan menyerahkan penagihan ke pihak ketiga?", "gold": ["pojk-22-2023:61"]}
+{"id": "q40", "split": "test", "question": "Apa yang dimaksud dengan pengendali data pribadi?", "gold": ["uu-27-2022:1"]}
+{"id": "o01", "split": "oos", "question": "Berapa tarif PPN yang berlaku untuk pembelian barang?", "gold": []}
+{"id": "o02", "split": "oos", "question": "Berapa lama cuti melahirkan untuk pekerja perempuan?", "gold": []}
+{"id": "o03", "split": "oos", "question": "Apa syarat membuat paspor baru?", "gold": []}
+{"id": "o04", "split": "oos", "question": "Berapa batas kecepatan kendaraan di jalan tol?", "gold": []}
