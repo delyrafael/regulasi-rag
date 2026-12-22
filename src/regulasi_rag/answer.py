@@ -11,6 +11,7 @@ from pathlib import Path
 import httpx
 from dotenv import load_dotenv
 
+from regulasi_rag import tracing
 from regulasi_rag.retrieve import Hit, Retriever
 
 DEFAULT_MODEL = "anthropic/claude-haiku-5.5"
@@ -79,7 +80,17 @@ class LLM:
         self.base = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 
     def chat(self, system: str, user: str, max_tokens: int = 600,
-             reasoning: bool = False) -> tuple[str, dict]:
+             reasoning: bool = False, purpose: str = "answer") -> tuple[str, dict]:
+        with tracing.span("llm.chat", purpose=purpose, model=self.model, max_tokens=max_tokens,
+                          reasoning=reasoning) as sp:
+            text, data = self._post(system, user, max_tokens, reasoning, sp)
+            usage = data.get("usage", {})
+            sp.update(prompt_tokens=usage.get("prompt_tokens"), completion_tokens=usage.get("completion_tokens"),
+                      reasoning_tokens=(usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                      cost=usage.get("cost"), provider=data.get("provider"))
+            return text, usage
+
+    def _post(self, system: str, user: str, max_tokens: int, reasoning: bool, sp: dict) -> tuple[str, dict]:
         resp = httpx.post(
             f"{self.base}/chat/completions",
             headers={"Authorization": f"Bearer {self.key}"},
@@ -92,20 +103,25 @@ class LLM:
                   "usage": {"include": True}},
             timeout=60,
         )
+        sp["status"] = resp.status_code
         if resp.status_code in (401, 403):
             raise RuntimeError(f"OPENROUTER_API_KEY ditolak (HTTP {resp.status_code})")
         resp.raise_for_status()
         data = resp.json()
         choice = data["choices"][0]
+        sp["finish_reason"] = choice.get("finish_reason")
         text = (choice["message"].get("content") or "").strip()
         if not text:
             raise RuntimeError(f"model mengembalikan jawaban kosong ({choice.get('finish_reason')})")
-        return text, data.get("usage", {})
+        return text, data
 
 
 def answer(question: str, retriever: Retriever, llm: LLM, mode: str = "hybrid+rerank") -> Answer:
-    sources = pick_sources(retriever.search(question, k=20, mode=mode))
-    raw, usage = llm.chat(SYSTEM, build_prompt(question, sources))
-    text, cited, invalid = check_citations(raw, len(sources))
+    with tracing.span("answer", mode=mode) as sp:
+        sources = pick_sources(retriever.search(question, k=20, mode=mode))
+        raw, usage = llm.chat(SYSTEM, build_prompt(question, sources))
+        text, cited, invalid = check_citations(raw, len(sources))
+        sp.update(sources=len(sources), cited=len(cited), invalid_citations=len(invalid),
+                  not_covered=text.startswith(NOT_COVERED))
     return Answer(question=question, text=text, sources=sources, cited=cited,
                   invalid_citations=invalid, not_covered=text.startswith(NOT_COVERED), usage=usage)

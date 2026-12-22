@@ -19,3 +19,21 @@ jobs:
       - run: uv sync
       - run: uv run ruff check .
       - run: uv run pytest
+
+  retrieval-gate:
+    # Deterministic, no API key: fails the build if recall@5 or MRR@10 drops by more than one
+    # question in twenty against the committed baseline in results/.
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: .cache/index
+          key: index-${{ hashFiles('uv.lock', 'data/units.jsonl') }}
+          restore-keys: index-
+      - run: uv sync
+      - run: uv run regulasi-rag gate retrieval

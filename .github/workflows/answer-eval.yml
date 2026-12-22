@@ -1,0 +1,37 @@
+name: Answer evaluation
+
+# Calls the LLM (about $0.05 per run), so it runs only on demand. Needs the repository secret
+# OPENROUTER_API_KEY. Fails if faithfulness, citation or refusal metrics fall below the floors
+# in src/regulasi_rag/gate.py; the answers and traces are kept as an artifact either way.
+on:
+  workflow_dispatch:
+
+jobs:
+  answers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: .cache/index
+          key: index-${{ hashFiles('uv.lock', 'data/units.jsonl') }}
+          restore-keys: index-
+      - run: uv sync
+      - name: Check the secret is set
+        run: test -n "$OPENROUTER_API_KEY" || { echo "Set the OPENROUTER_API_KEY repository secret"; exit 1; }
+      - run: uv run regulasi-rag eval --answers --modes hybrid+rerank
+      - run: uv run regulasi-rag gate answers
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: answer-eval
+          path: |
+            results/answers.json
+            results/answers-traces.md
+            results/traces/answers.jsonl

@@ -94,9 +94,11 @@ appears among the first k distinct articles retrieved; MRR@10 averages 1/rank of
 | Check | Result |
 |---|---|
 | In-scope answers that cite a labelled article | 40 / 40 |
+| In-scope questions answered (not declined) | 40 / 40 |
 | Out-of-scope questions declined | 4 / 4 |
 | Citations to a source that was not given | 0 |
-| Claims judged supported by the cited source | 156 / 164 (0.95) |
+| Claims judged supported by the cited source | 165 / 173 (0.95) |
+| Answer latency, p50 / p95 (retrieval + LLM) | 3.9 s / 5.1 s |
 
 ### What the numbers say
 
@@ -114,9 +116,57 @@ appears among the first k distinct articles retrieved; MRR@10 averages 1/rank of
   production system this project is modelled on (see the case study) because the mapping
   grew from thousands of real user questions; twenty is not enough.
 - **The judge is imperfect in both directions.** Of the 8 flagged claims, some are real (an
-  answer applied UU 8/1999's additional sanctions to an ITE offence; another added its own
-  commentary), and some are judge errors (it flagged "Tidak boleh." as unsupported). The
+  answer applied UU 8/1999's additional sanctions to an ITE offence; another dropped one of
+  two conditions for deleting personal data), and some are judge errors (it flagged a
+  sentence saying the sources do *not* settle a point, which its instructions exclude). The
   judge runs the same model with reasoning on, which is cheap but not independent.
+- **The reranker is the slow part, and the safety net.** Tracing shows it takes about 1.4 s of
+  the 3.9 s median answer; dense search takes 30 ms and BM25 under 1 ms. In a deliberately
+  broken run (BM25 weight 5 instead of 0.5) hybrid recall@5 fell from 0.95 to 0.80 on test
+  and the gate failed, while the reranked mode still passed.
+
+## Regression gates and tracing
+
+Quality is checked on every change, not only when the README is written.
+
+- **Retrieval gate (CI, every push).** `regulasi-rag gate retrieval` re-runs the labelled
+  questions on both splits and compares recall@5 and MRR@10 per mode with the committed
+  baseline in [`results/`](results/). A drop larger than 0.05 (one question in twenty, to absorb
+  ONNX rounding across CPUs) fails the build. No API key is needed; models are cached between
+  runs.
+- **Answer gate (on demand).** The `Answer evaluation` workflow runs `eval --answers` and then
+  `regulasi-rag gate answers`, which holds the run to fixed floors: faithfulness at least 0.90,
+  gold-article citation and answered-in-scope at least 0.95, every out-of-scope question
+  declined, no invalid citations and no judge output that failed to parse. LLM output varies
+  between runs, so these are floors rather than an exact baseline. It needs the
+  `OPENROUTER_API_KEY` repository secret and costs about USD 0.05.
+- **Tracing.** Every retrieval stage and LLM call is a span (`src/regulasi_rag/tracing.py`):
+  latency, model, provider, prompt/completion/reasoning tokens, cost, finish reason and errors,
+  grouped per question. `eval --answers` writes them to `results/traces/answers.jsonl` and a
+  summary to [`results/answers-traces.md`](results/answers-traces.md); set
+  `REGULASI_TRACE_FILE` to trace `ask` or the web UI too.
+
+```text
+$ regulasi-rag gate answers
+| Check | baseline | current | delta | result |
+|---|---|---|---|---|
+| faithfulness >= 0.9 |  | 0.954 |  | ok |
+| cites_a_gold_article >= 0.95 |  | 1.000 |  | ok |
+| answered_in_scope >= 0.95 |  | 1.000 |  | ok |
+| declined_out_of_scope >= 1.0 |  | 1.000 |  | ok |
+| invalid_citations <= 0 |  | 0.000 |  | ok |
+| judge_unparsed <= 0 |  | 0.000 |  | ok |
+
+6/6 checks passed
+```
+
+| Span (44 questions) | p50 ms | p95 ms | tokens in | tokens out | cost $ |
+|---|---|---|---|---|---|
+| retrieve.bm25 | 0 | 1 | | | |
+| retrieve.dense | 30 | 42 | | | |
+| retrieve.rerank | 1439 | 2185 | | | |
+| llm.chat[answer] | 2299 | 3455 | 148,438 | 15,082 | 0.0224 |
+| llm.chat[judge] | 4601 | 5986 | 150,760 | 25,547 | 0.0278 |
 
 ## Lessons from building it
 
@@ -145,6 +195,9 @@ uv run regulasi-rag ask "Apakah bank boleh menawarkan kartu kredit lewat telepon
 uv run regulasi-rag serve            # local web UI at http://127.0.0.1:8000
 uv run regulasi-rag eval             # retrieval metrics, no key needed
 uv run regulasi-rag eval --answers   # also answer + judge all 44 questions (about USD 0.05)
+uv run regulasi-rag gate retrieval   # exit 1 if retrieval metrics fall below the baseline
+uv run regulasi-rag gate answers     # exit 1 if the last answer run is below the floors
+uv run regulasi-rag traces           # latency, tokens and cost per span of the last run
 uv run regulasi-rag ingest           # rebuild data/units.jsonl from the PDFs
 uv run pytest                        # offline tests, no network, no key
 ```

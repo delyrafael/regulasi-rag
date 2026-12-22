@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from regulasi_rag import glossary
+from regulasi_rag import glossary, tracing
 from regulasi_rag.bm25 import BM25
 from regulasi_rag.corpus import BY_ID
 from regulasi_rag.ingest import Unit, load_units
@@ -68,25 +68,34 @@ class Retriever:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
         if mode == "bm25":
-            return self.bm25.scores(tokenize(query))
+            return self._bm25(query)
         if self.dense is None:
             raise RuntimeError("dense index not loaded")
         if mode == "dense":
-            return self.dense.scores(query)
+            return self._dense(query)
         variants = [query]
         if mode == "hybrid+glossary" and (terms := glossary.expand(query)):
             variants.append(query + " " + " ".join(terms))
         rankings = []
         for v in variants:
-            rankings += [(self.bm25.scores(tokenize(v)), self.bm25_weight), (self.dense.scores(v), 1.0)]
+            rankings += [(self._bm25(v), self.bm25_weight), (self._dense(v), 1.0)]
         return rrf(rankings)
 
+    def _bm25(self, query: str) -> np.ndarray:
+        with tracing.span("retrieve.bm25"):
+            return self.bm25.scores(tokenize(query))
+
+    def _dense(self, query: str) -> np.ndarray:
+        with tracing.span("retrieve.dense"):
+            return self.dense.scores(query)
+
     def search(self, query: str, k: int = 8, mode: str = DEFAULT_MODE) -> list[Hit]:
-        if mode == "hybrid+rerank":
-            return self._rerank(query, self.search(query, k=20, mode="hybrid"), k)
-        scores = self.scores(query, mode)
-        order = np.argsort(-scores)
-        return [Hit(self.units[i], float(scores[i])) for i in order[:k]]
+        with tracing.span("retrieve", mode=mode, k=k):
+            if mode == "hybrid+rerank":
+                return self._rerank(query, self.search(query, k=20, mode="hybrid"), k)
+            scores = self.scores(query, mode)
+            order = np.argsort(-scores)
+            return [Hit(self.units[i], float(scores[i])) for i in order[:k]]
 
     def _rerank(self, query: str, hits: list[Hit], k: int) -> list[Hit]:
         if self._reranker is None:
@@ -94,7 +103,8 @@ class Retriever:
 
             from regulasi_rag.dense import CACHE_DIR
             self._reranker = TextCrossEncoder(RERANKER, cache_dir=str(CACHE_DIR / "models"))
-        scores = list(self._reranker.rerank(query, [passage(h.unit) for h in hits]))
+        with tracing.span("retrieve.rerank", candidates=len(hits)):
+            scores = list(self._reranker.rerank(query, [passage(h.unit) for h in hits]))
         ranked = sorted(zip(scores, hits, strict=True), key=lambda x: -x[0])
         return [Hit(h.unit, float(s)) for s, h in ranked[:k]]
 

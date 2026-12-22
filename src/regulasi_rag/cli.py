@@ -1,4 +1,4 @@
-"""regulasi-rag: ingest | ask | eval | serve."""
+"""regulasi-rag: ingest | ask | eval | gate | traces | serve."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from regulasi_rag.corpus import ROOT  # noqa: E402
 from regulasi_rag.retrieve import MODES  # noqa: E402
 
 RESULTS_DIR = ROOT / "results"
+TRACE_FILE = RESULTS_DIR / "traces" / "answers.jsonl"
 
 
 def cmd_ingest(_: argparse.Namespace) -> int:
@@ -71,15 +72,20 @@ def cmd_eval(args: argparse.Namespace) -> int:
 
 
 def eval_answers(retriever) -> int:
+    from regulasi_rag import tracing
     from regulasi_rag.answer import LLM, answer
     from regulasi_rag.evaluate import load_questions
     from regulasi_rag.judge import judge
     llm = LLM()
-    rows, cost = [], 0.0
+    TRACE_FILE.unlink(missing_ok=True)
+    tracing.configure(TRACE_FILE)
+    rows, cost, unparsed = [], 0.0, 0
     for q in load_questions("all"):
         t = time.time()
-        ans = answer(q.question, retriever, llm)
-        verdict = judge(ans, llm)
+        with tracing.span("question", id=q.id, split=q.split):
+            ans = answer(q.question, retriever, llm)
+            verdict = judge(ans, llm)
+        unparsed += not verdict.get("parsed", True)
         cost += (ans.usage.get("cost") or 0) + (verdict.get("usage", {}).get("cost") or 0)
         rows.append({"id": q.id, "split": q.split, "question": q.question, "gold": q.gold,
                      "answer": ans.text, "sources": [h.unit.label for h in ans.sources],
@@ -97,12 +103,50 @@ def eval_answers(retriever) -> int:
         "invalid_citations": sum(len(r["invalid_citations"]) for r in rows),
         "claims": sum(r["claims"] for r in rows),
         "unsupported_claims": sum(len(r["unsupported"]) for r in rows),
+        "judge_unparsed": unparsed,
         "cost_usd": round(cost, 4),
     }
     summary["faithfulness"] = 1 - summary["unsupported_claims"] / max(summary["claims"], 1)
+    tracing.configure(None)
+    spans = tracing.summarize(tracing.load(TRACE_FILE))
+    summary["answer_p50_ms"] = spans["answer"]["p50_ms"]
+    summary["answer_p95_ms"] = spans["answer"]["p95_ms"]
     Path(RESULTS_DIR / "answers.json").write_text(
         json.dumps({"summary": summary, "rows": rows}, indent=1, ensure_ascii=False), encoding="utf-8")
+    (RESULTS_DIR / "answers-traces.md").write_text(
+        f"# Answer evaluation traces\n\n{len(rows)} questions, spans from "
+        f"`{TRACE_FILE.relative_to(ROOT).as_posix()}` (not committed).\n\n{tracing.table(spans)}\n",
+        encoding="utf-8")
     print(json.dumps(summary, indent=1))
+    print("\n" + tracing.table(spans))
+    return 0
+
+
+def cmd_gate(args: argparse.Namespace) -> int:
+    from regulasi_rag import gate
+    if args.what == "answers":
+        data = json.loads(Path(args.file).read_text(encoding="utf-8"))
+        checks = gate.check_answers(data["summary"])
+    else:
+        from regulasi_rag.evaluate import evaluate, load_questions
+        from regulasi_rag.retrieve import Retriever
+        retriever = Retriever(model=args.model)
+        checks = []
+        for split in ("dev", "test"):
+            path = RESULTS_DIR / f"retrieval-{args.model}-{split}.json"
+            baseline = json.loads(path.read_text(encoding="utf-8"))
+            qs = load_questions(split)
+            current = {mode: evaluate(retriever, qs, mode) for mode in baseline}
+            checks += gate.compare_retrieval(baseline, current, split, args.tolerance)
+    print(gate.report(checks))
+    failed = [c for c in checks if not c.ok]
+    print(f"\n{len(checks) - len(failed)}/{len(checks)} checks passed")
+    return 1 if failed else 0
+
+
+def cmd_traces(args: argparse.Namespace) -> int:
+    from regulasi_rag import tracing
+    print(tracing.table(tracing.summarize(tracing.load(args.file))))
     return 0
 
 
@@ -125,6 +169,15 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--modes", nargs="+", default=list(MODES), choices=MODES)
     e.add_argument("--answers", action="store_true", help="juga evaluasi jawaban (memanggil LLM)")
     e.set_defaults(fn=cmd_eval)
+    g = sub.add_parser("gate", help="gerbang regresi: gagal (exit 1) bila metrik turun")
+    g.add_argument("what", choices=["retrieval", "answers"])
+    g.add_argument("--model", default="e5-large", choices=["minilm", "mpnet", "e5-large"])
+    g.add_argument("--tolerance", type=float, default=0.05, help="penurunan maksimum per metrik retrieval")
+    g.add_argument("--file", default=str(RESULTS_DIR / "answers.json"), help="hasil eval --answers")
+    g.set_defaults(fn=cmd_gate)
+    t = sub.add_parser("traces", help="ringkas file trace JSONL: latensi, token, biaya per span")
+    t.add_argument("file", nargs="?", default=str(TRACE_FILE))
+    t.set_defaults(fn=cmd_traces)
     s = sub.add_parser("serve", help="UI web lokal")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
