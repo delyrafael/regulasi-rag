@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from regulasi_rag import glossary, tracing
+from regulasi_rag import citation, glossary, tracing
 from regulasi_rag.bm25 import BM25
 from regulasi_rag.corpus import BY_ID
 from regulasi_rag.ingest import Unit, load_units
@@ -34,6 +34,7 @@ def passage(unit: Unit) -> str:
 class Hit:
     unit: Unit
     score: float
+    exact: bool = False   # the question names this article
 
     @property
     def key(self) -> str:
@@ -91,11 +92,22 @@ class Retriever:
 
     def search(self, query: str, k: int = 8, mode: str = DEFAULT_MODE) -> list[Hit]:
         with tracing.span("retrieve", mode=mode, k=k):
+            if not mode.startswith("hybrid"):   # single channels stay pure, for comparison
+                return self._ranked(query, k, mode)
+            cited = citation.lookup(query, self.units)
             if mode == "hybrid+rerank":
-                return self._rerank(query, self.search(query, k=20, mode="hybrid"), k)
-            scores = self.scores(query, mode)
-            order = np.argsort(-scores)
-            return [Hit(self.units[i], float(scores[i])) for i in order[:k]]
+                hits = self._ranked(query, 20, "hybrid")
+                if not (cited and citation.is_bare(query)):
+                    hits = self._rerank(query, hits, 20)
+            else:
+                hits = self._ranked(query, k, mode)
+            exact = [Hit(u, hits[0].score, exact=True) for u in cited]
+            return (exact + [h for h in hits if h.unit not in cited])[:k]
+
+    def _ranked(self, query: str, k: int, mode: str) -> list[Hit]:
+        scores = self.scores(query, mode)
+        order = np.argsort(-scores)
+        return [Hit(self.units[i], float(scores[i])) for i in order[:k]]
 
     def _rerank(self, query: str, hits: list[Hit], k: int) -> list[Hit]:
         if self._reranker is None:
