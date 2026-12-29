@@ -39,6 +39,18 @@ def test_check_citations_drops_out_of_range():
     assert (text, valid, invalid) == ("Benar [1]. Juga [2].", [1, 2], [7])
 
 
+@pytest.mark.parametrize(("raw", "expected"), [
+    ("Benar [1, 2].", ("Benar [1][2].", [1, 2], [])),
+    ("Benar [1,9].", ("Benar [1].", [1], [9])),
+    ("Benar [1-3].", ("Benar [1][2][3].", [1, 2, 3], [])),
+    ("Benar [2\u20139].", ("Benar [2][3].", [2, 3], [9])),
+    ("Benar [1; 3-3].", ("Benar [1][3].", [1, 3], [])),
+    ("Pasal 5 ayat (1) [huruf a].", ("Pasal 5 ayat (1) [huruf a].", [], [])),
+])
+def test_check_citations_reads_grouped_citations(raw, expected):
+    assert check_citations(raw, 3) == expected
+
+
 def test_pick_sources_one_per_article():
     picked = pick_sources(FakeRetriever().search("", 20, ""))
     assert [h.key for h in picked] == ["uu-27-2022:46", "uu-27-2022:30"]

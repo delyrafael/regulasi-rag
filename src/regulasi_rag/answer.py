@@ -60,14 +60,31 @@ def build_prompt(question: str, sources: list[Hit]) -> str:
     return "SUMBER:\n\n" + "\n\n".join(blocks) + f"\n\nPERTANYAAN: {question}"
 
 
+# [1], and the grouped forms a model may write despite the prompt: [1, 2] and [1-3].
+_CITATION = re.compile(r"\[\s*(\d+(?:\s*[,;\-\u2013]\s*\d+)*)\s*\]")
+
+
 def check_citations(text: str, n_sources: int) -> tuple[str, list[int], list[int]]:
-    """Drop citations that point at no source; return the cleaned text, valid and invalid ones."""
-    found = [int(x) for x in re.findall(r"\[(\d+)\]", text)]
-    valid = sorted({x for x in found if 1 <= x <= n_sources})
-    invalid = sorted({x for x in found if not 1 <= x <= n_sources})
-    for x in invalid:
-        text = text.replace(f"[{x}]", "")
-    return text.strip(), valid, invalid
+    """Drop citations that point at no source; return the cleaned text, valid and invalid ones.
+
+    Grouped citations are rewritten as [1][2], so each number is checked on its own.
+    """
+    valid: set[int] = set()
+    invalid: set[int] = set()
+
+    def clean(match: re.Match[str]) -> str:
+        kept: list[int] = []
+        for part in re.split(r"[,;]", match.group(1)):
+            ends = [int(x) for x in re.findall(r"\d+", part)]
+            low, high = min(ends), max(ends)
+            # Walk only the part of a range that can exist; the ends show whether it overshoots.
+            kept += range(max(low, 1), min(high, n_sources) + 1)
+            invalid.update(x for x in (low, high) if not 1 <= x <= n_sources)
+        valid.update(kept)
+        return "".join(f"[{x}]" for x in dict.fromkeys(kept))
+
+    text = _CITATION.sub(clean, text)
+    return text.strip(), sorted(valid), sorted(invalid)
 
 
 class LLM:
