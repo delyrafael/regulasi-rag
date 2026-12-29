@@ -51,6 +51,7 @@ PDF (OCR text layer)
  -> BM25 (Sastrawi stemming, stopwords)  \
                                            > weighted RRF (BM25 x0.5) -> bge-reranker-v2-m3 (top 20)
  -> dense multilingual-e5-large (CPU)     /
+ -> articles the question names ("Pasal 46 UU PDP") are looked up exactly and placed first
  -> one passage per article, top 6, numbered
  -> claude-haiku-5.5 via OpenRouter: answer only from sources, cite [n] per claim,
     fixed phrase when not covered; citations to missing sources are stripped
@@ -59,6 +60,24 @@ PDF (OCR text layer)
 Amendments are resolved at article level: UU 1/2024's new Pasal 27A counts as Pasal 27A of
 the ITE law, so a question about defamation online matches the current text whichever law
 inserted it.
+
+### Questions that name an article
+
+Ranked search is weak on citations: article numbers are common tokens to BM25, and embeddings
+barely separate one number from the next. So a question that names both a law and an article
+is also looked up directly ([`citation.py`](src/regulasi_rag/citation.py)).
+
+| 344 queries, one per article ("UU 27/2022 Pasal 46") | R@1 | R@5 |
+|---|---|---|
+| Hybrid, ranked search only | 0.49 | 0.73 |
+| Hybrid with exact lookup | 1.00 | 1.00 |
+
+The 1.00 is what a lookup should score on well-formed citations, not a sign of better ranking;
+a test checks it for every article. A query that is only a citation also skips the reranker,
+which cut median retrieval from 1.3 s to 0.03 s on CPU (12 queries). For an amended article
+the current text is always included, and a long article keeps all its passages. A question that
+names no law, or one outside the corpus, goes through ranked search unchanged, as do all 44
+evaluation questions, so the results below are unaffected.
 
 ## Evaluation
 

@@ -45,10 +45,10 @@ class Answer:
 
 
 def pick_sources(hits: list[Hit], n: int = MAX_SOURCES) -> list[Hit]:
-    """One passage per article, best first."""
+    """One passage per article, best first. Articles the question names keep every passage."""
     out: list[Hit] = []
     for h in hits:
-        if all(h.key != o.key for o in out):
+        if h.exact or all(h.key != o.key for o in out):
             out.append(h)
         if len(out) == n:
             break
